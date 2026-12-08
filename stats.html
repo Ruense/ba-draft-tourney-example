@@ -20,7 +20,6 @@
       --accent-blue: #38bdf8;
       --accent-blue-soft: rgba(56, 189, 248, 0.14);
       --accent-red: #f87171;
-      --accent-red-soft: rgba(248, 113, 113, 0.14);
       --terrain-urban: #38bdf8;
       --terrain-indoor: #34d399;
       --terrain-field: #fbbf24;
@@ -41,7 +40,7 @@
     }
 
     .container {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
     }
 
@@ -84,12 +83,6 @@
       margin-top: 4px;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .btn {
       font-family: inherit;
       font-size: 0.85rem;
@@ -111,7 +104,7 @@
     /* KPI Strip */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       margin-bottom: 24px;
     }
@@ -121,11 +114,24 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
       animation: slideIn 0.35s ease both;
     }
 
+    .kpi-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
     .kpi-label {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -133,10 +139,10 @@
     }
 
     .kpi-value {
-      font-size: 1.65rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--text-primary);
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .kpi-sub {
@@ -149,7 +155,7 @@
     /* Analytics Cards */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
       gap: 18px;
       margin-bottom: 28px;
     }
@@ -186,27 +192,50 @@
       gap: 10px;
     }
 
-    .bar-item {
+    .bar-row {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bar-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .bar-body {
+      flex: 1;
+      min-width: 0;
     }
 
     .bar-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .bar-count {
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
+      margin-left: 8px;
     }
 
     .bar-track {
       width: 100%;
-      height: 7px;
+      height: 6px;
       background: var(--bg-base);
       border-radius: 999px;
       overflow: hidden;
@@ -325,7 +354,7 @@
 
     .game-pill {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 6px;
       font-size: 0.76rem;
       font-weight: 700;
@@ -334,6 +363,7 @@
       white-space: nowrap;
     }
 
+    /* Boss Banner + Terrain */
     .boss-cell {
       display: flex;
       align-items: center;
@@ -342,9 +372,9 @@
     }
 
     .boss-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
+      width: 48px;
+      height: 48px;
+      border-radius: 9px;
       object-fit: cover;
       background: var(--bg-base);
       border: 1px solid var(--border);
@@ -353,17 +383,23 @@
 
     .boss-name {
       font-weight: 700;
+      font-size: 0.9rem;
     }
 
     .terrain-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       font-size: 0.74rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 5px;
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+
+    .terrain-badge img {
+      width: 14px;
+      height: 14px;
     }
 
     .terrain-urban {
@@ -381,44 +417,74 @@
       color: var(--terrain-field);
     }
 
-    /* Ban Chips */
-    .chip-group {
+    /* Portrait Grids (Like Reference Screenshot) */
+    .portrait-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      max-width: 420px;
-    }
-
-    .ban-chip {
-      display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--accent-red-soft);
-      color: #fecaca;
-      border: 1px solid rgba(248, 113, 113, 0.25);
     }
 
-    .ban-chip .owner {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: rgba(15, 22, 34, 0.65);
-      color: var(--text-secondary);
-    }
-
-    .boss-ban-chip {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: var(--bg-surface-alt);
-      color: var(--text-secondary);
+    .portrait-card {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 7px;
+      background: var(--bg-base);
       border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .portrait-card:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-color: var(--accent-blue);
+      z-index: 5;
+    }
+
+    .portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-card.boss-ban {
+      width: 40px;
+      height: 40px;
+      opacity: 0.92;
+    }
+
+    .owner-tag {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 22, 34, 0.86);
+      color: #f8fafc;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 1px 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .portrait-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 2px;
+      color: var(--text-secondary);
+      line-height: 1.1;
     }
 
     .status-box {
@@ -448,7 +514,7 @@
           Senseihood Draft Statistics
           <span class="title-badge">Live Sheet Sync</span>
         </h1>
-        <p>Match history, boss/terrain distribution, and ban rates parsed directly from <strong>Draft Results</strong>.</p>
+        <p>Visual match history, boss/terrain distribution, and student ban rates synced with <strong>Draft Results</strong>.</p>
       </div>
       <div class="header-actions">
         <button class="btn" id="refreshBtn">↻ Refresh Data</button>
@@ -456,26 +522,37 @@
     </header>
 
     <!-- KPI Summary -->
-    <section class="kpi-grid" id="kpiGrid">
+    <section class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Total Games Logged</div>
-        <div class="kpi-value" id="kpiGames">—</div>
-        <div class="kpi-sub" id="kpiMatches">—</div>
+        <div>
+          <div class="kpi-label">Total Games Logged</div>
+          <div class="kpi-value" id="kpiGames">—</div>
+          <div class="kpi-sub" id="kpiMatches">—</div>
+        </div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Most Played Boss</div>
-        <div class="kpi-value" id="kpiTopBoss">—</div>
-        <div class="kpi-sub" id="kpiTopBossSub">—</div>
+        <img class="kpi-avatar" id="kpiTopBossImg" style="display:none" alt="" />
+        <div>
+          <div class="kpi-label">Most Played Boss</div>
+          <div class="kpi-value" id="kpiTopBoss">—</div>
+          <div class="kpi-sub" id="kpiTopBossSub">—</div>
+        </div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Most Banned Student</div>
-        <div class="kpi-value" id="kpiTopStudent">—</div>
-        <div class="kpi-sub" id="kpiTopStudentSub">—</div>
+        <img class="kpi-avatar" id="kpiTopStudentImg" style="display:none" alt="" />
+        <div>
+          <div class="kpi-label">Most Banned Student</div>
+          <div class="kpi-value" id="kpiTopStudent">—</div>
+          <div class="kpi-sub" id="kpiTopStudentSub">—</div>
+        </div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Most Banned Boss</div>
-        <div class="kpi-value" id="kpiTopBannedBoss">—</div>
-        <div class="kpi-sub" id="kpiTopBannedBossSub">—</div>
+        <img class="kpi-avatar" id="kpiTopBannedBossImg" style="display:none" alt="" />
+        <div>
+          <div class="kpi-label">Most Banned Boss</div>
+          <div class="kpi-value" id="kpiTopBannedBoss">—</div>
+          <div class="kpi-sub" id="kpiTopBannedBossSub">—</div>
+        </div>
       </div>
     </section>
 
@@ -499,7 +576,7 @@
 
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">Boss & Terrain Picks</h2>
+          <h2 class="panel-title">Boss &amp; Terrain Picks</h2>
           <span class="panel-tag">Games Played</span>
         </div>
         <div class="bar-list" id="bossPickChart"></div>
@@ -509,7 +586,7 @@
     <!-- Match & Draft History Table -->
     <section class="panel">
       <div class="panel-header">
-        <h2 class="panel-title">Match & Draft History</h2>
+        <h2 class="panel-title">Match &amp; Draft History</h2>
         <span class="panel-tag" id="rowCountTag">Loading...</span>
       </div>
 
@@ -534,14 +611,14 @@
             <tr>
               <th>Match</th>
               <th>Game</th>
-              <th>Boss &amp; Terrain</th>
-              <th>Student Bans (Attributed)</th>
+              <th>Total Assault</th>
+              <th>Student Bans</th>
               <th>Series Boss Bans</th>
             </tr>
           </thead>
           <tbody id="matchTableBody">
             <tr>
-              <td colspan="5" class="status-box">Fetching Draft Results from Google Sheets...</td>
+              <td colspan="5" class="status-box">Loading SchaleDB portraits and Draft Results...</td>
             </tr>
           </tbody>
         </table>
@@ -550,12 +627,12 @@
   </div>
 
   <script>
-    // Your Google Sheet ID and Draft Results tab name
     const SHEET_ID = '1zfLyePoT3CxjXqL608wpDYHi49-cTpmU6pjwk6cokcs';
     const SHEET_NAME = 'Draft Results';
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
+    const SCHALEDB_STUDENTS_URL = 'https://schaledb.com/data/en/students.min.json';
 
-    // Optional: Map exact Boss names to SchaleDB / wiki portrait URLs
+    // Boss name -> SchaleDB raid icon
     const BOSS_ICONS = {
       'KAITEN FX Mk.0': 'https://schaledb.com/images/raid/icon/Kaitenger.png',
       'Gregorius': 'https://schaledb.com/images/raid/icon/Gregorius.png',
@@ -568,12 +645,60 @@
       'Binah': 'https://schaledb.com/images/raid/icon/Binah.png',
       'Chesed': 'https://schaledb.com/images/raid/icon/Chesed.png',
       'Shiro & Kuro': 'https://schaledb.com/images/raid/icon/ShiroKuro.png',
-      'Geburah': 'https://schaledb.com/images/raid/icon/Geburah.png'
+      'Geburah': 'https://schaledb.com/images/raid/icon/Geburah.png',
+      'Yesod': 'https://schaledb.com/images/raid/icon/Yesod.png'
+    };
+
+    const TERRAIN_ICONS = {
+      urban: 'https://schaledb.com/images/ui/Terrain_Street.png',
+      indoor: 'https://schaledb.com/images/ui/Terrain_Indoor.png',
+      field: 'https://schaledb.com/images/ui/Terrain_Outdoor.png'
     };
 
     let allRows = [];
+    let studentImageMap = {}; // lowercase student name -> portrait URL
 
-    // RFC-4180 compliant CSV parser (handles quoted commas inside ban lists)
+    function normalizeKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[＊*]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // Fetch SchaleDB student JSON once so every student name resolves to their portrait
+    async function loadStudentDictionary() {
+      try {
+        const res = await fetch(SCHALEDB_STUDENTS_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : Object.values(data);
+
+        list.forEach(s => {
+          if (!s || !s.Id || !s.Name) return;
+          const url = `https://schaledb.com/images/student/icon/${s.Id}.webp`;
+          studentImageMap[normalizeKey(s.Name)] = url;
+          if (s.PathName) {
+            studentImageMap[normalizeKey(s.PathName)] = url;
+          }
+        });
+      } catch (err) {
+        console.warn('Could not fetch SchaleDB student index, falling back to text badges:', err);
+      }
+    }
+
+    function getStudentImage(name) {
+      return studentImageMap[normalizeKey(name)] || '';
+    }
+
+    function getBossImage(name) {
+      if (BOSS_ICONS[name]) return BOSS_ICONS[name];
+      const found = Object.keys(BOSS_ICONS).find(
+        k => k.toLowerCase() === String(name || '').toLowerCase()
+      );
+      return found ? BOSS_ICONS[found] : '';
+    }
+
     function parseCSV(text) {
       const rows = [];
       let row = [];
@@ -627,7 +752,6 @@
       return str.split(',').map(s => s.trim()).filter(Boolean);
     }
 
-    // Parses "Hanako (Swimsuit) (Serene)" -> { student: "Hanako (Swimsuit)", player: "Serene" }
     function parseAttributedBan(entry) {
       const match = entry.match(/^(.*)\s+\(([^()]+)\)$/);
       if (match) {
@@ -636,34 +760,15 @@
       return { student: entry, player: '' };
     }
 
-    function getTerrainClass(terrain) {
+    function getTerrainMeta(terrain) {
       const t = terrain.toLowerCase();
-      if (t.includes('urban') || t.includes('street')) return 'terrain-urban';
-      if (t.includes('indoor')) return 'terrain-indoor';
-      return 'terrain-field';
-    }
-
-    function renderBarList(containerId, items, fillClass = '') {
-      const container = document.getElementById(containerId);
-      if (!items.length) {
-        container.innerHTML = '<div class="status-box">No data available</div>';
-        return;
+      if (t.includes('urban') || t.includes('street')) {
+        return { cls: 'terrain-urban', icon: TERRAIN_ICONS.urban };
       }
-      const max = items[0][1] || 1;
-      container.innerHTML = items.map(([label, count]) => {
-        const pct = Math.round((count / max) * 100);
-        return `
-          <div class="bar-item">
-            <div class="bar-meta">
-              <span>${escapeHtml(label)}</span>
-              <span class="bar-count">${count}</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill ${fillClass}" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      if (t.includes('indoor')) {
+        return { cls: 'terrain-indoor', icon: TERRAIN_ICONS.indoor };
+      }
+      return { cls: 'terrain-field', icon: TERRAIN_ICONS.field };
     }
 
     function escapeHtml(str) {
@@ -674,6 +779,46 @@
         .replace(/"/g, '&quot;');
     }
 
+    function renderBarList(containerId, items, getImageFn, fillClass = '') {
+      const container = document.getElementById(containerId);
+      if (!items.length) {
+        container.innerHTML = '<div class="status-box">No data available</div>';
+        return;
+      }
+      const max = items[0][1] || 1;
+      container.innerHTML = items.map(([label, count]) => {
+        const pct = Math.round((count / max) * 100);
+        const imgUrl = getImageFn ? getImageFn(label) : '';
+        const thumbHtml = imgUrl
+          ? `<img class="bar-thumb" src="${imgUrl}" alt="${escapeHtml(label)}" onerror="this.style.display='none'">`
+          : '';
+        return `
+          <div class="bar-row">
+            ${thumbHtml}
+            <div class="bar-body">
+              <div class="bar-meta">
+                <span class="bar-name">${escapeHtml(label)}</span>
+                <span class="bar-count">${count}</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill ${fillClass}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setKpiImage(imgId, url) {
+      const el = document.getElementById(imgId);
+      if (url) {
+        el.src = url;
+        el.style.display = 'block';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+
     function computeStats(rows) {
       const studentBanCounts = {};
       const bossPickCounts = {};
@@ -682,7 +827,6 @@
       const seenRooms = new Set();
 
       rows.forEach(r => {
-        // Count unique series for Boss Bans (avoid triple-counting BO3 rows for the same Room Code)
         if (r.roomCode && !seenRooms.has(r.roomCode)) {
           seenRooms.add(r.roomCode);
           [...splitList(r.hostBossBans), ...splitList(r.guestBossBans)].forEach(boss => {
@@ -708,26 +852,28 @@
       const topBossPicks = sortDesc(bossTerrainCounts).slice(0, 10);
       const topOverallBoss = sortDesc(bossPickCounts)[0];
 
-      // Populate KPI cards
       document.getElementById('kpiGames').textContent = rows.length;
       document.getElementById('kpiMatches').textContent = `Across ${seenRooms.size} series`;
 
       if (topOverallBoss) {
         document.getElementById('kpiTopBoss').textContent = topOverallBoss[0];
         document.getElementById('kpiTopBossSub').textContent = `${topOverallBoss[1]} games played`;
+        setKpiImage('kpiTopBossImg', getBossImage(topOverallBoss[0]));
       }
       if (topStudents[0]) {
         document.getElementById('kpiTopStudent').textContent = topStudents[0][0];
         document.getElementById('kpiTopStudentSub').textContent = `Banned ${topStudents[0][1]} times`;
+        setKpiImage('kpiTopStudentImg', getStudentImage(topStudents[0][0]));
       }
       if (topBossBans[0]) {
         document.getElementById('kpiTopBannedBoss').textContent = topBossBans[0][0];
         document.getElementById('kpiTopBannedBossSub').textContent = `Banned in ${topBossBans[0][1]} series`;
+        setKpiImage('kpiTopBannedBossImg', getBossImage(topBossBans[0][0]));
       }
 
-      renderBarList('studentBanChart', topStudents, 'ban-student');
-      renderBarList('bossBanChart', topBossBans, 'ban-boss');
-      renderBarList('bossPickChart', topBossPicks);
+      renderBarList('studentBanChart', topStudents, getStudentImage, 'ban-student');
+      renderBarList('bossBanChart', topBossBans, getBossImage, 'ban-boss');
+      renderBarList('bossPickChart', topBossPicks, label => getBossImage(label.split(' — ')[0]));
     }
 
     function populateFilters(rows) {
@@ -741,6 +887,21 @@
       const terrainSelect = document.getElementById('terrainFilter');
       terrainSelect.innerHTML = '<option value="">All Terrains</option>' +
         terrains.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    }
+
+    function renderPortraitCard(name, imgUrl, owner = '', extraClass = '') {
+      const titleText = owner ? `${name} (Banned by ${owner})` : name;
+      const innerImg = imgUrl
+        ? `<img src="${imgUrl}" alt="${escapeHtml(name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'portrait-fallback\\'>${escapeHtml(name)}</div>'">`
+        : `<div class="portrait-fallback">${escapeHtml(name)}</div>`;
+      const ownerBadge = owner ? `<span class="owner-tag">${escapeHtml(owner)}</span>` : '';
+
+      return `
+        <div class="portrait-card ${extraClass}" title="${escapeHtml(titleText)}">
+          ${innerImg}
+          ${ownerBadge}
+        </div>
+      `;
     }
 
     function renderTable() {
@@ -771,21 +932,23 @@
       }
 
       tbody.innerHTML = filtered.map(r => {
-        const iconUrl = BOSS_ICONS[r.boss] || '';
-        const iconHtml = iconUrl
-          ? `<img class="boss-icon" src="${iconUrl}" alt="${escapeHtml(r.boss)}" onerror="this.style.display='none'">`
+        const bossUrl = getBossImage(r.boss);
+        const bossImgHtml = bossUrl
+          ? `<img class="boss-icon" src="${bossUrl}" alt="${escapeHtml(r.boss)}" onerror="this.style.display='none'">`
           : '';
+        const terrainMeta = getTerrainMeta(r.terrain);
 
         const attributedList = splitList(r.studentBansAttribution);
-        const studentChips = (attributedList.length ? attributedList : splitList(r.studentBans))
+        const studentPortraits = (attributedList.length ? attributedList : splitList(r.studentBans))
           .map(item => {
             const { student, player } = parseAttributedBan(item);
-            return `<span class="ban-chip">${escapeHtml(student)}${player ? `<span class="owner">${escapeHtml(player)}</span>` : ''}</span>`;
+            return renderPortraitCard(student, getStudentImage(student), player);
           }).join('');
 
-        const bossBans = [...splitList(r.hostBossBans), ...splitList(r.guestBossBans)]
-          .map(b => `<span class="boss-ban-chip">${escapeHtml(b)}</span>`)
-          .join('');
+        const bossPortraits = [
+          ...splitList(r.hostBossBans).map(b => ({ boss: b, owner: r.hostName })),
+          ...splitList(r.guestBossBans).map(b => ({ boss: b, owner: r.guestName }))
+        ].map(({ boss, owner }) => renderPortraitCard(boss, getBossImage(boss), owner, 'boss-ban')).join('');
 
         return `
           <tr>
@@ -796,15 +959,18 @@
             <td><span class="game-pill">${escapeHtml(r.game)}</span></td>
             <td>
               <div class="boss-cell">
-                ${iconHtml}
+                ${bossImgHtml}
                 <div>
                   <div class="boss-name">${escapeHtml(r.boss)}</div>
-                  <span class="terrain-badge ${getTerrainClass(r.terrain)}">${escapeHtml(r.terrain)}</span>
+                  <span class="terrain-badge ${terrainMeta.cls}">
+                    <img src="${terrainMeta.icon}" alt="" onerror="this.style.display='none'">
+                    ${escapeHtml(r.terrain)}
+                  </span>
                 </div>
               </div>
             </td>
-            <td><div class="chip-group">${studentChips || '<span style="color:var(--text-muted)">None</span>'}</div></td>
-            <td><div class="chip-group">${bossBans || '<span style="color:var(--text-muted)">None</span>'}</div></td>
+            <td><div class="portrait-grid">${studentPortraits || '<span style="color:var(--text-muted)">None</span>'}</div></td>
+            <td><div class="portrait-grid">${bossPortraits || '<span style="color:var(--text-muted)">None</span>'}</div></td>
           </tr>
         `;
       }).join('');
@@ -812,17 +978,18 @@
 
     async function loadSheetData() {
       const tbody = document.getElementById('matchTableBody');
-      tbody.innerHTML = '<tr><td colspan="5" class="status-box">Syncing latest Draft Results...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="status-box">Syncing portraits and Draft Results...</td></tr>';
 
       try {
+        await loadStudentDictionary();
+
         const res = await fetch(CSV_URL);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const csvText = await res.text();
         const matrix = parseCSV(csvText);
 
-        // Skip header row (index 0) and map columns A..K
         allRows = matrix.slice(1)
-          .filter(cols => cols[1] && cols[7]) // Ensure Room Code & Boss exist
+          .filter(cols => cols[1] && cols[7])
           .map(cols => ({
             timestamp: cols[0] || '',
             roomCode: cols[1] || '',
@@ -836,7 +1003,7 @@
             studentBans: cols[9] || '',
             studentBansAttribution: cols[10] || ''
           }))
-          .reverse(); // Show newest matches first
+          .reverse();
 
         computeStats(allRows);
         populateFilters(allRows);
