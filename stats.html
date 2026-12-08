@@ -19,17 +19,15 @@
       --text-muted: #64748b;
       --accent-blue: #38bdf8;
       --accent-blue-soft: rgba(56, 189, 248, 0.14);
-      --accent-red: #f87171;
+      --accent-green: #34d399;
+      --accent-green-soft: rgba(52, 211, 153, 0.14);
+      --accent-gold: #fbbf24;
       --terrain-urban: #38bdf8;
       --terrain-indoor: #34d399;
       --terrain-field: #fbbf24;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Noto Sans', sans-serif;
@@ -39,12 +37,8 @@
       padding: 24px 16px 64px;
     }
 
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1360px; margin: 0 auto; }
 
-    /* Header */
     header {
       display: flex;
       flex-wrap: wrap;
@@ -77,11 +71,7 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
-    .title-group p {
-      color: var(--text-secondary);
-      font-size: 0.875rem;
-      margin-top: 4px;
-    }
+    .title-group p { color: var(--text-secondary); font-size: 0.875rem; margin-top: 4px; }
 
     .btn {
       font-family: inherit;
@@ -96,10 +86,7 @@
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--accent-blue);
-    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--accent-blue); }
 
     /* KPI Strip */
     .kpi-grid {
@@ -138,19 +125,8 @@
       color: var(--text-secondary);
     }
 
-    .kpi-value {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-top: 2px;
-    }
-
-    .kpi-sub {
-      font-size: 0.78rem;
-      color: var(--accent-blue);
-      margin-top: 2px;
-      font-weight: 600;
-    }
+    .kpi-value { font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin-top: 2px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--accent-blue); margin-top: 2px; font-weight: 600; }
 
     /* Analytics Cards */
     .stats-grid {
@@ -175,28 +151,11 @@
       margin-bottom: 14px;
     }
 
-    .panel-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
+    .panel-title { font-size: 1rem; font-weight: 700; }
+    .panel-tag { font-size: 0.75rem; color: var(--text-secondary); font-weight: 600; }
 
-    .panel-tag {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    .bar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .bar-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .bar-list { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; }
 
     .bar-thumb {
       width: 34px;
@@ -208,10 +167,7 @@
       flex-shrink: 0;
     }
 
-    .bar-body {
-      flex: 1;
-      min-width: 0;
-    }
+    .bar-body { flex: 1; min-width: 0; }
 
     .bar-meta {
       display: flex;
@@ -221,48 +177,16 @@
       margin-bottom: 4px;
     }
 
-    .bar-name {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-count { color: var(--text-secondary); font-variant-numeric: tabular-nums; margin-left: 8px; }
 
-    .bar-count {
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
-      margin-left: 8px;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 6px;
-      background: var(--bg-base);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
-      transition: width 0.5s ease;
-    }
-
-    .bar-fill.ban-student {
-      background: linear-gradient(90deg, #dc2626, #f87171);
-    }
-
-    .bar-fill.ban-boss {
-      background: linear-gradient(90deg, #d97706, #fbbf24);
-    }
+    .bar-track { width: 100%; height: 6px; background: var(--bg-base); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width 0.5s ease; }
+    .bar-fill.ban-student { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .bar-fill.ban-boss { background: linear-gradient(90deg, #d97706, #fbbf24); }
 
     /* Controls & Table */
-    .table-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .table-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 
     .search-input,
     .filter-select {
@@ -276,33 +200,13 @@
       outline: none;
     }
 
-    .search-input {
-      flex: 1;
-      min-width: 220px;
-    }
+    .search-input { flex: 1; min-width: 220px; }
+    .search-input:focus, .filter-select:focus { border-color: var(--accent-blue); }
 
-    .search-input:focus,
-    .filter-select:focus {
-      border-color: var(--accent-blue);
-    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
 
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.86rem;
-    }
-
-    thead {
-      background: var(--bg-surface-alt);
-      border-bottom: 1px solid var(--border);
-    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.86rem; }
+    thead { background: var(--bg-surface-alt); border-bottom: 1px solid var(--border); }
 
     th {
       padding: 12px 14px;
@@ -314,42 +218,40 @@
       white-space: nowrap;
     }
 
-    tbody tr {
-      border-bottom: 1px solid var(--border);
-      transition: background 0.15s ease;
-      animation: slideIn 0.3s ease both;
-    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s ease; animation: slideIn 0.3s ease both; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-hover); }
+    tbody tr.row-not-played { opacity: 0.56; }
+    td { padding: 12px 14px; vertical-align: middle; }
 
-    tbody tr:last-child {
-      border-bottom: none;
-    }
+    .match-cell { font-weight: 700; white-space: nowrap; }
+    .match-vs { color: var(--text-muted); font-weight: 500; margin: 0 5px; }
+    .player-win { color: var(--accent-green); }
+    .room-code { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
 
-    tbody tr:hover {
-      background: var(--bg-hover);
-    }
-
-    td {
-      padding: 12px 14px;
+    .series-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
       vertical-align: middle;
     }
 
-    .match-cell {
+    .format-badge {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.65rem;
       font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .match-vs {
-      color: var(--text-muted);
-      font-weight: 500;
-      margin: 0 5px;
-    }
-
-    .room-code {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 2px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      vertical-align: middle;
     }
 
     .game-pill {
@@ -364,13 +266,7 @@
     }
 
     /* Boss Banner + Terrain */
-    .boss-cell {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      white-space: nowrap;
-    }
-
+    .boss-cell { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
     .boss-icon {
       width: 48px;
       height: 48px;
@@ -380,11 +276,7 @@
       border: 1px solid var(--border);
       flex-shrink: 0;
     }
-
-    .boss-name {
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
+    .boss-name { font-weight: 700; font-size: 0.9rem; }
 
     .terrain-badge {
       display: inline-flex;
@@ -396,34 +288,61 @@
       border-radius: 5px;
       margin-top: 3px;
     }
+    .terrain-badge img { width: 14px; height: 14px; }
+    .terrain-urban { background: rgba(56, 189, 248, 0.15); color: var(--terrain-urban); }
+    .terrain-indoor { background: rgba(52, 211, 153, 0.15); color: var(--terrain-indoor); }
+    .terrain-field { background: rgba(251, 191, 36, 0.15); color: var(--terrain-field); }
 
-    .terrain-badge img {
-      width: 14px;
-      height: 14px;
-    }
-
-    .terrain-urban {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--terrain-urban);
-    }
-
-    .terrain-indoor {
-      background: rgba(52, 211, 153, 0.15);
-      color: var(--terrain-indoor);
-    }
-
-    .terrain-field {
-      background: rgba(251, 191, 36, 0.15);
-      color: var(--terrain-field);
-    }
-
-    /* Portrait Grids (Like Reference Screenshot) */
-    .portrait-grid {
+    /* Score Column */
+    .score-box {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+      flex-direction: column;
+      gap: 4px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
+
+    .score-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--bg-base);
+      border: 1px solid transparent;
+    }
+
+    .score-line.winner {
+      background: var(--accent-green-soft);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .score-player { color: var(--text-secondary); font-weight: 600; }
+    .score-line.winner .score-player { color: var(--accent-green); font-weight: 700; }
+    .score-num { font-weight: 700; color: var(--text-primary); }
+
+    .score-pending {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .not-played-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-base);
+      border: 1px dashed var(--border);
+      white-space: nowrap;
+    }
+
+    /* Portrait Grids */
+    .portrait-grid { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .portrait-card {
       position: relative;
@@ -437,24 +356,9 @@
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .portrait-card:hover {
-      transform: translateY(-2px) scale(1.06);
-      border-color: var(--accent-blue);
-      z-index: 5;
-    }
-
-    .portrait-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .portrait-card.boss-ban {
-      width: 40px;
-      height: 40px;
-      opacity: 0.92;
-    }
+    .portrait-card:hover { transform: translateY(-2px) scale(1.06); border-color: var(--accent-blue); z-index: 5; }
+    .portrait-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .portrait-card.boss-ban { width: 40px; height: 40px; opacity: 0.92; }
 
     .owner-tag {
       position: absolute;
@@ -487,22 +391,11 @@
       line-height: 1.1;
     }
 
-    .status-box {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-    }
+    .status-box { text-align: center; padding: 36px 16px; color: var(--text-secondary); font-size: 0.9rem; }
 
     @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
@@ -514,7 +407,7 @@
           Senseihood Draft Statistics
           <span class="title-badge">Live Sheet Sync</span>
         </h1>
-        <p>Visual match history, boss/terrain distribution, and student ban rates synced with <strong>Draft Results</strong>.</p>
+        <p>Match history, raid scores, boss/terrain distribution, and student ban rates synced with <strong>Draft Results</strong>.</p>
       </div>
       <div class="header-actions">
         <button class="btn" id="refreshBtn">↻ Refresh Data</button>
@@ -525,9 +418,17 @@
     <section class="kpi-grid">
       <div class="kpi-card">
         <div>
-          <div class="kpi-label">Total Games Logged</div>
+          <div class="kpi-label">Total Games Played</div>
           <div class="kpi-value" id="kpiGames">—</div>
           <div class="kpi-sub" id="kpiMatches">—</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <img class="kpi-avatar" id="kpiTopScoreImg" style="display:none" alt="" />
+        <div>
+          <div class="kpi-label">Highest Game Score</div>
+          <div class="kpi-value" id="kpiTopScore">—</div>
+          <div class="kpi-sub" id="kpiTopScoreSub">No scores logged yet</div>
         </div>
       </div>
       <div class="kpi-card">
@@ -546,14 +447,6 @@
           <div class="kpi-sub" id="kpiTopStudentSub">—</div>
         </div>
       </div>
-      <div class="kpi-card">
-        <img class="kpi-avatar" id="kpiTopBannedBossImg" style="display:none" alt="" />
-        <div>
-          <div class="kpi-label">Most Banned Boss</div>
-          <div class="kpi-value" id="kpiTopBannedBoss">—</div>
-          <div class="kpi-sub" id="kpiTopBannedBossSub">—</div>
-        </div>
-      </div>
     </section>
 
     <!-- Meta Breakdown Charts -->
@@ -561,7 +454,7 @@
       <div class="panel">
         <div class="panel-header">
           <h2 class="panel-title">Top 10 Banned Students</h2>
-          <span class="panel-tag">All Games</span>
+          <span class="panel-tag">Played Games</span>
         </div>
         <div class="bar-list" id="studentBanChart"></div>
       </div>
@@ -577,7 +470,7 @@
       <div class="panel">
         <div class="panel-header">
           <h2 class="panel-title">Boss &amp; Terrain Picks</h2>
-          <span class="panel-tag">Games Played</span>
+          <span class="panel-tag">Played Games</span>
         </div>
         <div class="bar-list" id="bossPickChart"></div>
       </div>
@@ -603,6 +496,10 @@
         <select id="terrainFilter" class="filter-select">
           <option value="">All Terrains</option>
         </select>
+        <select id="sortOrder" class="filter-select">
+          <option value="newest">Sort: Newest First</option>
+          <option value="scoreDesc">Sort: Highest Score</option>
+        </select>
       </div>
 
       <div class="table-wrap">
@@ -612,13 +509,14 @@
               <th>Match</th>
               <th>Game</th>
               <th>Total Assault</th>
+              <th>Score</th>
               <th>Student Bans</th>
               <th>Series Boss Bans</th>
             </tr>
           </thead>
           <tbody id="matchTableBody">
             <tr>
-              <td colspan="5" class="status-box">Loading SchaleDB portraits and Draft Results...</td>
+              <td colspan="6" class="status-box">Loading SchaleDB portraits and Draft Results...</td>
             </tr>
           </tbody>
         </table>
@@ -632,7 +530,6 @@
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
     const SCHALEDB_STUDENTS_URL = 'https://schaledb.com/data/en/students.min.json';
 
-    // Boss name -> SchaleDB raid icon
     const BOSS_ICONS = {
       'KAITEN FX Mk.0': 'https://schaledb.com/images/raid/icon/Kaitenger.png',
       'Gregorius': 'https://schaledb.com/images/raid/icon/Gregorius.png',
@@ -656,34 +553,85 @@
     };
 
     let allRows = [];
-    let studentImageMap = {}; // lowercase student name -> portrait URL
+    let studentImageMap = {};
 
     function normalizeKey(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/[＊*]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
+      return String(str || '').toLowerCase().replace(/[＊*]/g, '').replace(/\s+/g, ' ').trim();
     }
 
-    // Fetch SchaleDB student JSON once so every student name resolves to their portrait
+    function parseScore(raw) {
+      if (!raw) return 0;
+      const num = Number(String(raw).replace(/[^0-9.-]/g, ''));
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function formatScore(num) {
+      return num > 0 ? num.toLocaleString('en-US') : '—';
+    }
+
+    function getGameWinner(r) {
+      const explicit = r.winner.toLowerCase().trim();
+      if (explicit) {
+        if (explicit === r.hostName.toLowerCase().trim() || explicit === 'host') return 'host';
+        if (explicit === r.guestName.toLowerCase().trim() || explicit === 'guest') return 'guest';
+      }
+      if (r.hostScore > 0 || r.guestScore > 0) {
+        if (r.hostScore > r.guestScore) return 'host';
+        if (r.guestScore > r.hostScore) return 'guest';
+      }
+      return '';
+    }
+
+    // Group games by Room Code to compute series score (BO3 2:0 or BO5 3:0/3:1) and flag unplayed deciders
+    function enrichSeriesMetadata(rows) {
+      const byRoom = {};
+      rows.forEach(r => {
+        if (!byRoom[r.roomCode]) byRoom[r.roomCode] = [];
+        byRoom[r.roomCode].push(r);
+      });
+
+      Object.values(byRoom).forEach(games => {
+        let hostWins = 0;
+        let guestWins = 0;
+
+        games.forEach(g => {
+          const w = getGameWinner(g);
+          g.gameWinner = w;
+          if (w === 'host') hostWins++;
+          if (w === 'guest') guestWins++;
+        });
+
+        const isBO5 = games.length > 3;
+        const winsNeeded = isBO5 ? 3 : 2;
+        const isSeriesDecided = hostWins >= winsNeeded || guestWins >= winsNeeded;
+
+        games.forEach(g => {
+          g.seriesFormat = isBO5 ? 'BO5' : 'BO3';
+          g.seriesScore = `${hostWins}:${guestWins}`;
+          const hasNoScore = g.hostScore === 0 && g.guestScore === 0 && !g.winner.trim();
+          const explicitNotPlayed = /not\s*played|n\/a|skip/i.test(`${g.winner} ${g.rawHostScore} ${g.rawGuestScore}`);
+
+          g.notPlayed = explicitNotPlayed || (isSeriesDecided && hasNoScore);
+        });
+      });
+
+      return rows;
+    }
+
     async function loadStudentDictionary() {
       try {
         const res = await fetch(SCHALEDB_STUDENTS_URL);
         if (!res.ok) return;
         const data = await res.json();
         const list = Array.isArray(data) ? data : Object.values(data);
-
         list.forEach(s => {
           if (!s || !s.Id || !s.Name) return;
           const url = `https://schaledb.com/images/student/icon/${s.Id}.webp`;
           studentImageMap[normalizeKey(s.Name)] = url;
-          if (s.PathName) {
-            studentImageMap[normalizeKey(s.PathName)] = url;
-          }
+          if (s.PathName) studentImageMap[normalizeKey(s.PathName)] = url;
         });
       } catch (err) {
-        console.warn('Could not fetch SchaleDB student index, falling back to text badges:', err);
+        console.warn('Could not fetch SchaleDB student index:', err);
       }
     }
 
@@ -693,9 +641,7 @@
 
     function getBossImage(name) {
       if (BOSS_ICONS[name]) return BOSS_ICONS[name];
-      const found = Object.keys(BOSS_ICONS).find(
-        k => k.toLowerCase() === String(name || '').toLowerCase()
-      );
+      const found = Object.keys(BOSS_ICONS).find(k => k.toLowerCase() === String(name || '').toLowerCase());
       return found ? BOSS_ICONS[found] : '';
     }
 
@@ -710,34 +656,15 @@
         const next = text[i + 1];
 
         if (inQuotes) {
-          if (char === '"' && next === '"') {
-            field += '"';
-            i++;
-          } else if (char === '"') {
-            inQuotes = false;
-          } else {
-            field += char;
-          }
+          if (char === '"' && next === '"') { field += '"'; i++; }
+          else if (char === '"') { inQuotes = false; }
+          else { field += char; }
         } else {
-          if (char === '"') {
-            inQuotes = true;
-          } else if (char === ',') {
-            row.push(field.trim());
-            field = '';
-          } else if (char === '\r' && next === '\n') {
-            row.push(field.trim());
-            rows.push(row);
-            row = [];
-            field = '';
-            i++;
-          } else if (char === '\n' || char === '\r') {
-            row.push(field.trim());
-            rows.push(row);
-            row = [];
-            field = '';
-          } else {
-            field += char;
-          }
+          if (char === '"') { inQuotes = true; }
+          else if (char === ',') { row.push(field.trim()); field = ''; }
+          else if (char === '\r' && next === '\n') { row.push(field.trim()); rows.push(row); row = []; field = ''; i++; }
+          else if (char === '\n' || char === '\r') { row.push(field.trim()); rows.push(row); row = []; field = ''; }
+          else { field += char; }
         }
       }
       if (field.length > 0 || row.length > 0) {
@@ -754,20 +681,13 @@
 
     function parseAttributedBan(entry) {
       const match = entry.match(/^(.*)\s+\(([^()]+)\)$/);
-      if (match) {
-        return { student: match[1].trim(), player: match[2].trim() };
-      }
-      return { student: entry, player: '' };
+      return match ? { student: match[1].trim(), player: match[2].trim() } : { student: entry, player: '' };
     }
 
     function getTerrainMeta(terrain) {
       const t = terrain.toLowerCase();
-      if (t.includes('urban') || t.includes('street')) {
-        return { cls: 'terrain-urban', icon: TERRAIN_ICONS.urban };
-      }
-      if (t.includes('indoor')) {
-        return { cls: 'terrain-indoor', icon: TERRAIN_ICONS.indoor };
-      }
+      if (t.includes('urban') || t.includes('street')) return { cls: 'terrain-urban', icon: TERRAIN_ICONS.urban };
+      if (t.includes('indoor')) return { cls: 'terrain-indoor', icon: TERRAIN_ICONS.indoor };
       return { cls: 'terrain-field', icon: TERRAIN_ICONS.field };
     }
 
@@ -811,12 +731,8 @@
 
     function setKpiImage(imgId, url) {
       const el = document.getElementById(imgId);
-      if (url) {
-        el.src = url;
-        el.style.display = 'block';
-      } else {
-        el.style.display = 'none';
-      }
+      if (url) { el.src = url; el.style.display = 'block'; }
+      else { el.style.display = 'none'; }
     }
 
     function computeStats(rows) {
@@ -826,6 +742,9 @@
       const bossBanCounts = {};
       const seenRooms = new Set();
 
+      let bestRecord = { score: 0, player: '', boss: '' };
+      let playedGamesCount = 0;
+
       rows.forEach(r => {
         if (r.roomCode && !seenRooms.has(r.roomCode)) {
           seenRooms.add(r.roomCode);
@@ -833,6 +752,9 @@
             bossBanCounts[boss] = (bossBanCounts[boss] || 0) + 1;
           });
         }
+
+        if (r.notPlayed) return;
+        playedGamesCount++;
 
         if (r.boss) {
           bossPickCounts[r.boss] = (bossPickCounts[r.boss] || 0) + 1;
@@ -843,6 +765,13 @@
         splitList(r.studentBans).forEach(student => {
           studentBanCounts[student] = (studentBanCounts[student] || 0) + 1;
         });
+
+        if (r.hostScore > bestRecord.score) {
+          bestRecord = { score: r.hostScore, player: r.hostName, boss: r.boss };
+        }
+        if (r.guestScore > bestRecord.score) {
+          bestRecord = { score: r.guestScore, player: r.guestName, boss: r.boss };
+        }
       });
 
       const sortDesc = obj => Object.entries(obj).sort((a, b) => b[1] - a[1]);
@@ -852,23 +781,25 @@
       const topBossPicks = sortDesc(bossTerrainCounts).slice(0, 10);
       const topOverallBoss = sortDesc(bossPickCounts)[0];
 
-      document.getElementById('kpiGames').textContent = rows.length;
+      document.getElementById('kpiGames').textContent = playedGamesCount;
       document.getElementById('kpiMatches').textContent = `Across ${seenRooms.size} series`;
+
+      if (bestRecord.score > 0) {
+        document.getElementById('kpiTopScore').textContent = formatScore(bestRecord.score);
+        document.getElementById('kpiTopScoreSub').textContent = `${bestRecord.player} (${bestRecord.boss})`;
+        setKpiImage('kpiTopScoreImg', getBossImage(bestRecord.boss));
+      }
 
       if (topOverallBoss) {
         document.getElementById('kpiTopBoss').textContent = topOverallBoss[0];
         document.getElementById('kpiTopBossSub').textContent = `${topOverallBoss[1]} games played`;
         setKpiImage('kpiTopBossImg', getBossImage(topOverallBoss[0]));
       }
+
       if (topStudents[0]) {
         document.getElementById('kpiTopStudent').textContent = topStudents[0][0];
         document.getElementById('kpiTopStudentSub').textContent = `Banned ${topStudents[0][1]} times`;
         setKpiImage('kpiTopStudentImg', getStudentImage(topStudents[0][0]));
-      }
-      if (topBossBans[0]) {
-        document.getElementById('kpiTopBannedBoss').textContent = topBossBans[0][0];
-        document.getElementById('kpiTopBannedBossSub').textContent = `Banned in ${topBossBans[0][1]} series`;
-        setKpiImage('kpiTopBannedBossImg', getBossImage(topBossBans[0][0]));
       }
 
       renderBarList('studentBanChart', topStudents, getStudentImage, 'ban-student');
@@ -880,12 +811,10 @@
       const bosses = [...new Set(rows.map(r => r.boss).filter(Boolean))].sort();
       const terrains = [...new Set(rows.map(r => r.terrain).filter(Boolean))].sort();
 
-      const bossSelect = document.getElementById('bossFilter');
-      bossSelect.innerHTML = '<option value="">All Bosses</option>' +
+      document.getElementById('bossFilter').innerHTML = '<option value="">All Bosses</option>' +
         bosses.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
 
-      const terrainSelect = document.getElementById('terrainFilter');
-      terrainSelect.innerHTML = '<option value="">All Terrains</option>' +
+      document.getElementById('terrainFilter').innerHTML = '<option value="">All Terrains</option>' +
         terrains.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
     }
 
@@ -904,12 +833,39 @@
       `;
     }
 
+    function renderScoreCell(r) {
+      if (r.notPlayed) {
+        return '<span class="not-played-pill">Not Played</span>';
+      }
+
+      if (!r.hostScore && !r.guestScore) {
+        return '<span class="score-pending">Pending</span>';
+      }
+
+      const hostWon = r.gameWinner === 'host';
+      const guestWon = r.gameWinner === 'guest';
+
+      return `
+        <div class="score-box">
+          <div class="score-line ${hostWon ? 'winner' : ''}">
+            <span class="score-player">${escapeHtml(r.hostName)}</span>
+            <span class="score-num">${formatScore(r.hostScore)}</span>
+          </div>
+          <div class="score-line ${guestWon ? 'winner' : ''}">
+            <span class="score-player">${escapeHtml(r.guestName)}</span>
+            <span class="score-num">${formatScore(r.guestScore)}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderTable() {
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const bossVal = document.getElementById('bossFilter').value;
       const terrainVal = document.getElementById('terrainFilter').value;
+      const sortOrder = document.getElementById('sortOrder').value;
 
-      const filtered = allRows.filter(r => {
+      let filtered = allRows.filter(r => {
         if (bossVal && r.boss !== bossVal) return false;
         if (terrainVal && r.terrain !== terrainVal) return false;
         if (query) {
@@ -923,11 +879,15 @@
         return true;
       });
 
-      document.getElementById('rowCountTag').textContent = `${filtered.length} of ${allRows.length} games`;
+      if (sortOrder === 'scoreDesc') {
+        filtered = [...filtered].sort((a, b) => b.topScore - a.topScore);
+      }
+
+      document.getElementById('rowCountTag').textContent = `${filtered.length} of ${allRows.length} rows`;
       const tbody = document.getElementById('matchTableBody');
 
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="5" class="status-box">No matching games found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="status-box">No matching games found.</td></tr>';
         return;
       }
 
@@ -937,6 +897,9 @@
           ? `<img class="boss-icon" src="${bossUrl}" alt="${escapeHtml(r.boss)}" onerror="this.style.display='none'">`
           : '';
         const terrainMeta = getTerrainMeta(r.terrain);
+
+        const hostWon = !r.notPlayed && r.gameWinner === 'host';
+        const guestWon = !r.notPlayed && r.gameWinner === 'guest';
 
         const attributedList = splitList(r.studentBansAttribution);
         const studentPortraits = (attributedList.length ? attributedList : splitList(r.studentBans))
@@ -951,9 +914,13 @@
         ].map(({ boss, owner }) => renderPortraitCard(boss, getBossImage(boss), owner, 'boss-ban')).join('');
 
         return `
-          <tr>
+          <tr class="${r.notPlayed ? 'row-not-played' : ''}">
             <td class="match-cell">
-              ${escapeHtml(r.hostName)} <span class="match-vs">vs</span> ${escapeHtml(r.guestName)}
+              <span class="${hostWon ? 'player-win' : ''}">${escapeHtml(r.hostName)}</span>
+              <span class="match-vs">vs</span>
+              <span class="${guestWon ? 'player-win' : ''}">${escapeHtml(r.guestName)}</span>
+              <span class="series-badge">${escapeHtml(r.seriesScore)}</span>
+              <span class="format-badge">${escapeHtml(r.seriesFormat)}</span>
               <span class="room-code">Room: ${escapeHtml(r.roomCode)} · ${escapeHtml(r.timestamp)}</span>
             </td>
             <td><span class="game-pill">${escapeHtml(r.game)}</span></td>
@@ -969,6 +936,7 @@
                 </div>
               </div>
             </td>
+            <td>${renderScoreCell(r)}</td>
             <td><div class="portrait-grid">${studentPortraits || '<span style="color:var(--text-muted)">None</span>'}</div></td>
             <td><div class="portrait-grid">${bossPortraits || '<span style="color:var(--text-muted)">None</span>'}</div></td>
           </tr>
@@ -978,7 +946,7 @@
 
     async function loadSheetData() {
       const tbody = document.getElementById('matchTableBody');
-      tbody.innerHTML = '<tr><td colspan="5" class="status-box">Syncing portraits and Draft Results...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="status-box">Syncing portraits and Draft Results...</td></tr>';
 
       try {
         await loadStudentDictionary();
@@ -988,22 +956,35 @@
         const csvText = await res.text();
         const matrix = parseCSV(csvText);
 
-        allRows = matrix.slice(1)
+        const parsed = matrix.slice(1)
           .filter(cols => cols[1] && cols[7])
-          .map(cols => ({
-            timestamp: cols[0] || '',
-            roomCode: cols[1] || '',
-            hostName: cols[2] || '',
-            guestName: cols[3] || '',
-            hostBossBans: cols[4] || '',
-            guestBossBans: cols[5] || '',
-            game: cols[6] || '',
-            boss: cols[7] || '',
-            terrain: cols[8] || '',
-            studentBans: cols[9] || '',
-            studentBansAttribution: cols[10] || ''
-          }))
-          .reverse();
+          .map(cols => {
+            const rawHostScore = cols[11] || '';
+            const rawGuestScore = cols[12] || '';
+            const hostScore = parseScore(rawHostScore);
+            const guestScore = parseScore(rawGuestScore);
+            return {
+              timestamp: cols[0] || '',
+              roomCode: cols[1] || '',
+              hostName: cols[2] || '',
+              guestName: cols[3] || '',
+              hostBossBans: cols[4] || '',
+              guestBossBans: cols[5] || '',
+              game: cols[6] || '',
+              boss: cols[7] || '',
+              terrain: cols[8] || '',
+              studentBans: cols[9] || '',
+              studentBansAttribution: cols[10] || '',
+              rawHostScore,
+              rawGuestScore,
+              hostScore,
+              guestScore,
+              winner: cols[13] || '',
+              topScore: Math.max(hostScore, guestScore)
+            };
+          });
+
+        allRows = enrichSeriesMetadata(parsed).reverse();
 
         computeStats(allRows);
         populateFilters(allRows);
@@ -1012,7 +993,7 @@
         console.error(err);
         tbody.innerHTML = `
           <tr>
-            <td colspan="5" class="status-box">
+            <td colspan="6" class="status-box">
               Could not load sheet data. Make sure the Google Sheet sharing setting is set to
               <strong>"Anyone with the link can view"</strong>.
             </td>
@@ -1024,6 +1005,7 @@
     document.getElementById('searchInput').addEventListener('input', renderTable);
     document.getElementById('bossFilter').addEventListener('change', renderTable);
     document.getElementById('terrainFilter').addEventListener('change', renderTable);
+    document.getElementById('sortOrder').addEventListener('change', renderTable);
     document.getElementById('refreshBtn').addEventListener('click', loadSheetData);
 
     loadSheetData();
