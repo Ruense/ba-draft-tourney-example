@@ -529,21 +529,26 @@
     const SHEET_NAME = 'Draft Results';
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
     const SCHALEDB_STUDENTS_URL = 'https://schaledb.com/data/en/students.min.json';
+    const SCHALEDB_RAIDS_URL = 'https://schaledb.com/data/en/raids.min.json';
 
-    const BOSS_ICONS = {
-      'KAITEN FX Mk.0': 'https://schaledb.com/images/raid/icon/Kaitenger.png',
-      'Gregorius': 'https://schaledb.com/images/raid/icon/Gregorius.png',
-      'Goz': 'https://schaledb.com/images/raid/icon/Goz.png',
-      'Kurokage': 'https://schaledb.com/images/raid/icon/Kurokage.png',
-      'Hod': 'https://schaledb.com/images/raid/icon/Hod.png',
-      'Hieronymus': 'https://schaledb.com/images/raid/icon/Hieronymus.png',
-      'Hovercraft': 'https://schaledb.com/images/raid/icon/HoverCraft.png',
-      'Perorodzilla': 'https://schaledb.com/images/raid/icon/Perorodzilla.png',
-      'Binah': 'https://schaledb.com/images/raid/icon/Binah.png',
-      'Chesed': 'https://schaledb.com/images/raid/icon/Chesed.png',
-      'Shiro & Kuro': 'https://schaledb.com/images/raid/icon/ShiroKuro.png',
-      'Geburah': 'https://schaledb.com/images/raid/icon/Geburah.png',
-      'Yesod': 'https://schaledb.com/images/raid/icon/Yesod.png'
+    // Fallback PathNames in case raids.min.json is slow or blocked
+    const BOSS_PATH_FALLBACK = {
+      'kaiten fx mk.0': 'Kaitenger',
+      'kaiten': 'Kaitenger',
+      'gregorius': 'Gregorius',
+      'goz': 'Goz',
+      'kurokage': 'Kurokage',
+      'hod': 'Hod',
+      'hieronymus': 'Hieronymus',
+      'hovercraft': 'HoverCraft',
+      'wakamo': 'HoverCraft',
+      'perorodzilla': 'Perorodzilla',
+      'binah': 'Binah',
+      'chesed': 'Chesed',
+      'shiro & kuro': 'ShiroKuro',
+      'shirokuro': 'ShiroKuro',
+      'geburah': 'Geburah',
+      'yesod': 'Yesod'
     };
 
     const TERRAIN_ICONS = {
@@ -554,6 +559,7 @@
 
     let allRows = [];
     let studentImageMap = {};
+    let bossImageMap = {};
 
     function normalizeKey(str) {
       return String(str || '').toLowerCase().replace(/[＊*]/g, '').replace(/\s+/g, ' ').trim();
@@ -618,11 +624,15 @@
       return rows;
     }
 
-    async function loadStudentDictionary() {
-      try {
-        const res = await fetch(SCHALEDB_STUDENTS_URL);
-        if (!res.ok) return;
-        const data = await res.json();
+    async function loadSchaleDictionaries() {
+      const [studentsRes, raidsRes] = await Promise.allSettled([
+        fetch(SCHALEDB_STUDENTS_URL),
+        fetch(SCHALEDB_RAIDS_URL)
+      ]);
+
+      // 1. Students dictionary
+      if (studentsRes.status === 'fulfilled' && studentsRes.value.ok) {
+        const data = await studentsRes.value.json();
         const list = Array.isArray(data) ? data : Object.values(data);
         list.forEach(s => {
           if (!s || !s.Id || !s.Name) return;
@@ -630,8 +640,25 @@
           studentImageMap[normalizeKey(s.Name)] = url;
           if (s.PathName) studentImageMap[normalizeKey(s.PathName)] = url;
         });
-      } catch (err) {
-        console.warn('Could not fetch SchaleDB student index:', err);
+      }
+
+      // 2. Raids (Bosses) dictionary
+      Object.entries(BOSS_PATH_FALLBACK).forEach(([k, path]) => {
+        bossImageMap[k] = `https://schaledb.com/images/raid/icon/${path}.webp`;
+      });
+
+      if (raidsRes.status === 'fulfilled' && raidsRes.value.ok) {
+        const rData = await raidsRes.value.json();
+        const raidList = Array.isArray(rData)
+          ? rData
+          : (rData.Raid ? Object.values(rData.Raid) : Object.values(rData));
+
+        raidList.forEach(b => {
+          if (!b || !b.PathName) return;
+          const url = `https://schaledb.com/images/raid/icon/${b.PathName}.webp`;
+          if (b.Name) bossImageMap[normalizeKey(b.Name)] = url;
+          bossImageMap[normalizeKey(b.PathName)] = url;
+        });
       }
     }
 
@@ -640,9 +667,10 @@
     }
 
     function getBossImage(name) {
-      if (BOSS_ICONS[name]) return BOSS_ICONS[name];
-      const found = Object.keys(BOSS_ICONS).find(k => k.toLowerCase() === String(name || '').toLowerCase());
-      return found ? BOSS_ICONS[found] : '';
+      const key = normalizeKey(name);
+      if (bossImageMap[key]) return bossImageMap[key];
+      const partial = Object.keys(bossImageMap).find(k => key.includes(k) || k.includes(key));
+      return partial ? bossImageMap[partial] : '';
     }
 
     function parseCSV(text) {
@@ -949,7 +977,7 @@
       tbody.innerHTML = '<tr><td colspan="6" class="status-box">Syncing portraits and Draft Results...</td></tr>';
 
       try {
-        await loadStudentDictionary();
+        await loadSchaleDictionaries();
 
         const res = await fetch(CSV_URL);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
