@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senseihood Tournament — Draft Stats & Match History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0f1622;
+      --bg-surface: #162030;
+      --bg-surface-alt: #1c283c;
+      --bg-hover: #22314a;
+      --border: #2a3b55;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-blue-soft: rgba(56, 189, 248, 0.14);
+      --accent-red: #f87171;
+      --accent-red-soft: rgba(248, 113, 113, 0.14);
+      --terrain-urban: #38bdf8;
+      --terrain-indoor: #34d399;
+      --terrain-field: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-group h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .title-group p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent-blue);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      animation: slideIn 0.35s ease both;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--accent-blue);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Analytics Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      animation: slideIn 0.4s ease both;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .panel-tag {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .bar-count {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-base);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      transition: width 0.5s ease;
+    }
+
+    .bar-fill.ban-student {
+      background: linear-gradient(90deg, #dc2626, #f87171);
+    }
+
+    .bar-fill.ban-boss {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    /* Controls & Table */
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-input,
+    .filter-select {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-input:focus,
+    .filter-select:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    thead {
+      background: var(--bg-surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 12px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+      animation: slideIn 0.3s ease both;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    td {
+      padding: 12px 14px;
+      vertical-align: middle;
+    }
+
+    .match-cell {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .match-vs {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin: 0 5px;
+    }
+
+    .room-code {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .game-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .boss-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .boss-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .boss-name {
+      font-weight: 700;
+    }
+
+    .terrain-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-top: 2px;
+    }
+
+    .terrain-urban {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--terrain-urban);
+    }
+
+    .terrain-indoor {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--terrain-indoor);
+    }
+
+    .terrain-field {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--terrain-field);
+    }
+
+    /* Ban Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 420px;
+    }
+
+    .ban-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-red-soft);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.25);
+    }
+
+    .ban-chip .owner {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(15, 22, 34, 0.65);
+      color: var(--text-secondary);
+    }
+
+    .boss-ban-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .status-box {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>
+          Senseihood Draft Statistics
+          <span class="title-badge">Live Sheet Sync</span>
+        </h1>
+        <p>Match history, boss/terrain distribution, and ban rates parsed directly from <strong>Draft Results</strong>.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="refreshBtn">↻ Refresh Data</button>
+      </div>
+    </header>
+
+    <!-- KPI Summary -->
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Games Logged</div>
+        <div class="kpi-value" id="kpiGames">—</div>
+        <div class="kpi-sub" id="kpiMatches">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Most Played Boss</div>
+        <div class="kpi-value" id="kpiTopBoss">—</div>
+        <div class="kpi-sub" id="kpiTopBossSub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Most Banned Student</div>
+        <div class="kpi-value" id="kpiTopStudent">—</div>
+        <div class="kpi-sub" id="kpiTopStudentSub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Most Banned Boss</div>
+        <div class="kpi-value" id="kpiTopBannedBoss">—</div>
+        <div class="kpi-sub" id="kpiTopBannedBossSub">—</div>
+      </div>
+    </section>
+
+    <!-- Meta Breakdown Charts -->
+    <section class="stats-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Top 10 Banned Students</h2>
+          <span class="panel-tag">All Games</span>
+        </div>
+        <div class="bar-list" id="studentBanChart"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Most Banned Bosses</h2>
+          <span class="panel-tag">Series Bans</span>
+        </div>
+        <div class="bar-list" id="bossBanChart"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Boss & Terrain Picks</h2>
+          <span class="panel-tag">Games Played</span>
+        </div>
+        <div class="bar-list" id="bossPickChart"></div>
+      </div>
+    </section>
+
+    <!-- Match & Draft History Table -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Match & Draft History</h2>
+        <span class="panel-tag" id="rowCountTag">Loading...</span>
+      </div>
+
+      <div class="table-controls">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search player, room code, boss, or banned student..."
+        />
+        <select id="bossFilter" class="filter-select">
+          <option value="">All Bosses</option>
+        </select>
+        <select id="terrainFilter" class="filter-select">
+          <option value="">All Terrains</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Match</th>
+              <th>Game</th>
+              <th>Boss &amp; Terrain</th>
+              <th>Student Bans (Attributed)</th>
+              <th>Series Boss Bans</th>
+            </tr>
+          </thead>
+          <tbody id="matchTableBody">
+            <tr>
+              <td colspan="5" class="status-box">Fetching Draft Results from Google Sheets...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Your Google Sheet ID and Draft Results tab name
+    const SHEET_ID = '1zfLyePoT3CxjXqL608wpDYHi49-cTpmU6pjwk6cokcs';
+    const SHEET_NAME = 'Draft Results';
+    const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
+
+    // Optional: Map exact Boss names to SchaleDB / wiki portrait URLs
+    const BOSS_ICONS = {
+      'KAITEN FX Mk.0': 'https://schaledb.com/images/raid/icon/Kaitenger.png',
+      'Gregorius': 'https://schaledb.com/images/raid/icon/Gregorius.png',
+      'Goz': 'https://schaledb.com/images/raid/icon/Goz.png',
+      'Kurokage': 'https://schaledb.com/images/raid/icon/Kurokage.png',
+      'Hod': 'https://schaledb.com/images/raid/icon/Hod.png',
+      'Hieronymus': 'https://schaledb.com/images/raid/icon/Hieronymus.png',
+      'Hovercraft': 'https://schaledb.com/images/raid/icon/HoverCraft.png',
+      'Perorodzilla': 'https://schaledb.com/images/raid/icon/Perorodzilla.png',
+      'Binah': 'https://schaledb.com/images/raid/icon/Binah.png',
+      'Chesed': 'https://schaledb.com/images/raid/icon/Chesed.png',
+      'Shiro & Kuro': 'https://schaledb.com/images/raid/icon/ShiroKuro.png',
+      'Geburah': 'https://schaledb.com/images/raid/icon/Geburah.png'
+    };
+
+    let allRows = [];
+
+    // RFC-4180 compliant CSV parser (handles quoted commas inside ban lists)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (char === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (char === '"') {
+            inQuotes = false;
+          } else {
+            field += char;
+          }
+        } else {
+          if (char === '"') {
+            inQuotes = true;
+          } else if (char === ',') {
+            row.push(field.trim());
+            field = '';
+          } else if (char === '\r' && next === '\n') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (char === '\n' || char === '\r') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += char;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function splitList(str) {
+      if (!str) return [];
+      return str.split(',').map(s => s.trim()).filter(Boolean);
+    }
+
+    // Parses "Hanako (Swimsuit) (Serene)" -> { student: "Hanako (Swimsuit)", player: "Serene" }
+    function parseAttributedBan(entry) {
+      const match = entry.match(/^(.*)\s+\(([^()]+)\)$/);
+      if (match) {
+        return { student: match[1].trim(), player: match[2].trim() };
+      }
+      return { student: entry, player: '' };
+    }
+
+    function getTerrainClass(terrain) {
+      const t = terrain.toLowerCase();
+      if (t.includes('urban') || t.includes('street')) return 'terrain-urban';
+      if (t.includes('indoor')) return 'terrain-indoor';
+      return 'terrain-field';
+    }
+
+    function renderBarList(containerId, items, fillClass = '') {
+      const container = document.getElementById(containerId);
+      if (!items.length) {
+        container.innerHTML = '<div class="status-box">No data available</div>';
+        return;
+      }
+      const max = items[0][1] || 1;
+      container.innerHTML = items.map(([label, count]) => {
+        const pct = Math.round((count / max) * 100);
+        return `
+          <div class="bar-item">
+            <div class="bar-meta">
+              <span>${escapeHtml(label)}</span>
+              <span class="bar-count">${count}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${fillClass}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function computeStats(rows) {
+      const studentBanCounts = {};
+      const bossPickCounts = {};
+      const bossTerrainCounts = {};
+      const bossBanCounts = {};
+      const seenRooms = new Set();
+
+      rows.forEach(r => {
+        // Count unique series for Boss Bans (avoid triple-counting BO3 rows for the same Room Code)
+        if (r.roomCode && !seenRooms.has(r.roomCode)) {
+          seenRooms.add(r.roomCode);
+          [...splitList(r.hostBossBans), ...splitList(r.guestBossBans)].forEach(boss => {
+            bossBanCounts[boss] = (bossBanCounts[boss] || 0) + 1;
+          });
+        }
+
+        if (r.boss) {
+          bossPickCounts[r.boss] = (bossPickCounts[r.boss] || 0) + 1;
+          const combo = r.terrain ? `${r.boss} — ${r.terrain}` : r.boss;
+          bossTerrainCounts[combo] = (bossTerrainCounts[combo] || 0) + 1;
+        }
+
+        splitList(r.studentBans).forEach(student => {
+          studentBanCounts[student] = (studentBanCounts[student] || 0) + 1;
+        });
+      });
+
+      const sortDesc = obj => Object.entries(obj).sort((a, b) => b[1] - a[1]);
+
+      const topStudents = sortDesc(studentBanCounts).slice(0, 10);
+      const topBossBans = sortDesc(bossBanCounts).slice(0, 10);
+      const topBossPicks = sortDesc(bossTerrainCounts).slice(0, 10);
+      const topOverallBoss = sortDesc(bossPickCounts)[0];
+
+      // Populate KPI cards
+      document.getElementById('kpiGames').textContent = rows.length;
+      document.getElementById('kpiMatches').textContent = `Across ${seenRooms.size} series`;
+
+      if (topOverallBoss) {
+        document.getElementById('kpiTopBoss').textContent = topOverallBoss[0];
+        document.getElementById('kpiTopBossSub').textContent = `${topOverallBoss[1]} games played`;
+      }
+      if (topStudents[0]) {
+        document.getElementById('kpiTopStudent').textContent = topStudents[0][0];
+        document.getElementById('kpiTopStudentSub').textContent = `Banned ${topStudents[0][1]} times`;
+      }
+      if (topBossBans[0]) {
+        document.getElementById('kpiTopBannedBoss').textContent = topBossBans[0][0];
+        document.getElementById('kpiTopBannedBossSub').textContent = `Banned in ${topBossBans[0][1]} series`;
+      }
+
+      renderBarList('studentBanChart', topStudents, 'ban-student');
+      renderBarList('bossBanChart', topBossBans, 'ban-boss');
+      renderBarList('bossPickChart', topBossPicks);
+    }
+
+    function populateFilters(rows) {
+      const bosses = [...new Set(rows.map(r => r.boss).filter(Boolean))].sort();
+      const terrains = [...new Set(rows.map(r => r.terrain).filter(Boolean))].sort();
+
+      const bossSelect = document.getElementById('bossFilter');
+      bossSelect.innerHTML = '<option value="">All Bosses</option>' +
+        bosses.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+
+      const terrainSelect = document.getElementById('terrainFilter');
+      terrainSelect.innerHTML = '<option value="">All Terrains</option>' +
+        terrains.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    }
+
+    function renderTable() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const bossVal = document.getElementById('bossFilter').value;
+      const terrainVal = document.getElementById('terrainFilter').value;
+
+      const filtered = allRows.filter(r => {
+        if (bossVal && r.boss !== bossVal) return false;
+        if (terrainVal && r.terrain !== terrainVal) return false;
+        if (query) {
+          const haystack = [
+            r.roomCode, r.hostName, r.guestName,
+            r.boss, r.terrain, r.studentBans,
+            r.hostBossBans, r.guestBossBans
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('rowCountTag').textContent = `${filtered.length} of ${allRows.length} games`;
+      const tbody = document.getElementById('matchTableBody');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="status-box">No matching games found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const iconUrl = BOSS_ICONS[r.boss] || '';
+        const iconHtml = iconUrl
+          ? `<img class="boss-icon" src="${iconUrl}" alt="${escapeHtml(r.boss)}" onerror="this.style.display='none'">`
+          : '';
+
+        const attributedList = splitList(r.studentBansAttribution);
+        const studentChips = (attributedList.length ? attributedList : splitList(r.studentBans))
+          .map(item => {
+            const { student, player } = parseAttributedBan(item);
+            return `<span class="ban-chip">${escapeHtml(student)}${player ? `<span class="owner">${escapeHtml(player)}</span>` : ''}</span>`;
+          }).join('');
+
+        const bossBans = [...splitList(r.hostBossBans), ...splitList(r.guestBossBans)]
+          .map(b => `<span class="boss-ban-chip">${escapeHtml(b)}</span>`)
+          .join('');
+
+        return `
+          <tr>
+            <td class="match-cell">
+              ${escapeHtml(r.hostName)} <span class="match-vs">vs</span> ${escapeHtml(r.guestName)}
+              <span class="room-code">Room: ${escapeHtml(r.roomCode)} · ${escapeHtml(r.timestamp)}</span>
+            </td>
+            <td><span class="game-pill">${escapeHtml(r.game)}</span></td>
+            <td>
+              <div class="boss-cell">
+                ${iconHtml}
+                <div>
+                  <div class="boss-name">${escapeHtml(r.boss)}</div>
+                  <span class="terrain-badge ${getTerrainClass(r.terrain)}">${escapeHtml(r.terrain)}</span>
+                </div>
+              </div>
+            </td>
+            <td><div class="chip-group">${studentChips || '<span style="color:var(--text-muted)">None</span>'}</div></td>
+            <td><div class="chip-group">${bossBans || '<span style="color:var(--text-muted)">None</span>'}</div></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function loadSheetData() {
+      const tbody = document.getElementById('matchTableBody');
+      tbody.innerHTML = '<tr><td colspan="5" class="status-box">Syncing latest Draft Results...</td></tr>';
+
+      try {
+        const res = await fetch(CSV_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+        const matrix = parseCSV(csvText);
+
+        // Skip header row (index 0) and map columns A..K
+        allRows = matrix.slice(1)
+          .filter(cols => cols[1] && cols[7]) // Ensure Room Code & Boss exist
+          .map(cols => ({
+            timestamp: cols[0] || '',
+            roomCode: cols[1] || '',
+            hostName: cols[2] || '',
+            guestName: cols[3] || '',
+            hostBossBans: cols[4] || '',
+            guestBossBans: cols[5] || '',
+            game: cols[6] || '',
+            boss: cols[7] || '',
+            terrain: cols[8] || '',
+            studentBans: cols[9] || '',
+            studentBansAttribution: cols[10] || ''
+          }))
+          .reverse(); // Show newest matches first
+
+        computeStats(allRows);
+        populateFilters(allRows);
+        renderTable();
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="status-box">
+              Could not load sheet data. Make sure the Google Sheet sharing setting is set to
+              <strong>"Anyone with the link can view"</strong>.
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('bossFilter').addEventListener('change', renderTable);
+    document.getElementById('terrainFilter').addEventListener('change', renderTable);
+    document.getElementById('refreshBtn').addEventListener('click', loadSheetData);
+
+    loadSheetData();
+  </script>
+</body>
+</html>
