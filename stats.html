@@ -108,7 +108,7 @@
     }
 
     .kpi-avatar {
-      width: 50px;
+      width: 54px;
       height: 50px;
       border-radius: 10px;
       object-fit: cover;
@@ -158,7 +158,7 @@
     .bar-row { display: flex; align-items: center; gap: 10px; }
 
     .bar-thumb {
-      width: 34px;
+      width: 38px;
       height: 34px;
       border-radius: 7px;
       object-fit: cover;
@@ -268,9 +268,9 @@
     /* Boss Banner + Terrain */
     .boss-cell { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
     .boss-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 9px;
+      width: 76px;
+      height: 44px;
+      border-radius: 8px;
       object-fit: cover;
       background: var(--bg-base);
       border: 1px solid var(--border);
@@ -358,7 +358,7 @@
 
     .portrait-card:hover { transform: translateY(-2px) scale(1.06); border-color: var(--accent-blue); z-index: 5; }
     .portrait-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .portrait-card.boss-ban { width: 40px; height: 40px; opacity: 0.92; }
+    .portrait-card.boss-ban { width: 52px; height: 40px; opacity: 0.92; }
 
     .owner-tag {
       position: absolute;
@@ -531,8 +531,8 @@
     const SCHALEDB_STUDENTS_URL = 'https://schaledb.com/data/en/students.min.json';
     const SCHALEDB_RAIDS_URL = 'https://schaledb.com/data/en/raids.min.json';
 
-    // Fallback PathNames in case raids.min.json is slow or blocked
-    const BOSS_PATH_FALLBACK = {
+    // Fallback DevNames matching index.html: 'https://schaledb.com/images/raid/Boss_Portrait_' + x.DevName + '_Lobby.png'
+    const BOSS_DEVNAME_FALLBACK = {
       'kaiten fx mk.0': 'Kaitenger',
       'kaiten': 'Kaitenger',
       'gregorius': 'Gregorius',
@@ -588,7 +588,6 @@
       return '';
     }
 
-    // Group games by Room Code to compute series score (BO3 2:0 or BO5 3:0/3:1) and flag unplayed deciders
     function enrichSeriesMetadata(rows) {
       const byRoom = {};
       rows.forEach(r => {
@@ -625,12 +624,16 @@
     }
 
     async function loadSchaleDictionaries() {
+      // Seed boss portraits using the exact Boss_Portrait_<DevName>_Lobby.png format from index.html
+      Object.entries(BOSS_DEVNAME_FALLBACK).forEach(([key, devName]) => {
+        bossImageMap[key] = 'https://schaledb.com/images/raid/Boss_Portrait_' + devName + '_Lobby.png';
+      });
+
       const [studentsRes, raidsRes] = await Promise.allSettled([
         fetch(SCHALEDB_STUDENTS_URL),
         fetch(SCHALEDB_RAIDS_URL)
       ]);
 
-      // 1. Students dictionary
       if (studentsRes.status === 'fulfilled' && studentsRes.value.ok) {
         const data = await studentsRes.value.json();
         const list = Array.isArray(data) ? data : Object.values(data);
@@ -642,22 +645,15 @@
         });
       }
 
-      // 2. Raids (Bosses) dictionary
-      Object.entries(BOSS_PATH_FALLBACK).forEach(([k, path]) => {
-        bossImageMap[k] = `https://schaledb.com/images/raid/icon/${path}.webp`;
-      });
-
       if (raidsRes.status === 'fulfilled' && raidsRes.value.ok) {
-        const rData = await raidsRes.value.json();
-        const raidList = Array.isArray(rData)
-          ? rData
-          : (rData.Raid ? Object.values(rData.Raid) : Object.values(rData));
-
-        raidList.forEach(b => {
-          if (!b || !b.PathName) return;
-          const url = `https://schaledb.com/images/raid/icon/${b.PathName}.webp`;
-          if (b.Name) bossImageMap[normalizeKey(b.Name)] = url;
-          bossImageMap[normalizeKey(b.PathName)] = url;
+        const data = await raidsRes.value.json();
+        const raidList = Array.isArray(data.Raid) ? data.Raid : Object.values(data.Raid || data || {});
+        raidList.forEach(x => {
+          if (!x || !x.DevName) return;
+          const url = 'https://schaledb.com/images/raid/Boss_Portrait_' + x.DevName + '_Lobby.png';
+          if (x.Name) bossImageMap[normalizeKey(x.Name)] = url;
+          if (x.PathName) bossImageMap[normalizeKey(x.PathName)] = url;
+          bossImageMap[normalizeKey(x.DevName)] = url;
         });
       }
     }
@@ -985,7 +981,7 @@
         const matrix = parseCSV(csvText);
 
         const parsed = matrix.slice(1)
-          .filter(cols => cols[1] && cols[7])
+          .filter(cols => cols[1] && cols[7] && cols[7] !== '[object Object]')
           .map(cols => {
             const rawHostScore = cols[11] || '';
             const rawGuestScore = cols[12] || '';
