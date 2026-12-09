@@ -388,7 +388,7 @@
       height: 46px;
       border-radius: 7px;
       background: var(--bg-base);
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--border);
       overflow: hidden;
       flex-shrink: 0;
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -401,42 +401,12 @@
     /* Host (Blue) & Guest (Red) Highlights */
     .portrait-card.team-blue {
       border-color: var(--accent-blue);
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.32), inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.38), inset 0 0 0 1px rgba(56, 189, 248, 0.3);
     }
 
     .portrait-card.team-red {
       border-color: var(--accent-red);
-      box-shadow: 0 0 8px rgba(244, 63, 94, 0.32), inset 0 0 0 1px rgba(244, 63, 94, 0.25);
-    }
-
-    .owner-tag {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 22, 34, 0.88);
-      color: #f8fafc;
-      font-size: 0.58rem;
-      font-weight: 800;
-      text-align: center;
-      padding: 1px 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      letter-spacing: 0.02em;
-    }
-
-    .portrait-card.team-blue .owner-tag {
-      background: rgba(2, 132, 199, 0.92);
-      color: #f0f9ff;
-      border-top-color: rgba(125, 211, 252, 0.55);
-    }
-
-    .portrait-card.team-red .owner-tag {
-      background: rgba(225, 29, 72, 0.92);
-      color: #fff1f2;
-      border-top-color: rgba(253, 164, 175, 0.55);
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.38), inset 0 0 0 1px rgba(244, 63, 94, 0.3);
     }
 
     .portrait-fallback {
@@ -618,7 +588,6 @@
       field: 'https://schaledb.com/images/ui/Terrain_Outdoor.png'
     };
 
-    // Known Blue Archive alt suffixes so they are never mistaken for player attribution tags
     const KNOWN_ALT_TAGS = new Set([
       'swimsuit', 'dress', 'new year', 'pop idol', 'school', 'bunny', 'camp',
       'track', 'hot spring', 'band', 'qipao', 'armed', 'casual', 'cheerleader',
@@ -938,12 +907,10 @@
       const innerImg = imgUrl
         ? `<img src="${imgUrl}" alt="${escapeHtml(name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'portrait-fallback\\'>${escapeHtml(name)}</div>'">`
         : `<div class="portrait-fallback">${escapeHtml(name)}</div>`;
-      const ownerBadge = owner ? `<span class="owner-tag">${escapeHtml(owner)}</span>` : '';
 
       return `
         <div class="portrait-card ${teamClass} ${extraClass}" title="${escapeHtml(titleText)}">
           ${innerImg}
-          ${ownerBadge}
         </div>
       `;
     }
