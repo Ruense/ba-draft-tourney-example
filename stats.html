@@ -90,6 +90,9 @@
 
     .btn:hover { background: var(--bg-hover); border-color: var(--accent-blue); }
 
+    /* Clickable Affordance */
+    [data-detail-type] { cursor: pointer; }
+
     /* KPI Strip */
     .kpi-grid {
       display: grid;
@@ -107,6 +110,12 @@
       align-items: center;
       gap: 14px;
       animation: slideIn 0.35s ease both;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .kpi-card[data-detail-type]:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent-blue);
     }
 
     .kpi-avatar {
@@ -156,8 +165,17 @@
     .panel-title { font-size: 1rem; font-weight: 700; }
     .panel-tag { font-size: 0.75rem; color: var(--text-secondary); font-weight: 600; }
 
-    .bar-list { display: flex; flex-direction: column; gap: 10px; }
-    .bar-row { display: flex; align-items: center; gap: 10px; }
+    .bar-list { display: flex; flex-direction: column; gap: 8px; }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+      margin: -2px -6px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .bar-row[data-detail-type]:hover { background: var(--bg-hover); }
 
     .bar-thumb {
       width: 38px;
@@ -279,7 +297,19 @@
     }
 
     /* Boss Banner + Terrain */
-    .boss-cell { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .boss-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      padding: 4px 6px;
+      margin: -4px -6px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .boss-cell:hover { background: rgba(56, 189, 248, 0.1); }
+    .boss-cell:hover .boss-name { color: var(--accent-blue); }
+
     .boss-icon {
       width: 76px;
       height: 44px;
@@ -289,7 +319,7 @@
       border: 1px solid var(--border);
       flex-shrink: 0;
     }
-    .boss-name { font-weight: 700; font-size: 0.9rem; }
+    .boss-name { font-weight: 700; font-size: 0.9rem; transition: color 0.15s ease; }
 
     .terrain-badge {
       display: inline-flex;
@@ -425,9 +455,279 @@
 
     .status-box { text-align: center; padding: 36px 16px; color: var(--text-secondary); font-size: 0.9rem; }
 
+    /* Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 13, 22, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      animation: modalPop 0.2s ease both;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .modal-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .modal-portrait-student {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .modal-portrait-boss {
+      width: 112px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .modal-type-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .modal-sub-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .stat-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .stat-chip strong { color: var(--text-primary); }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--accent-blue);
+    }
+
+    .modal-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .modal-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-box-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-box-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .detail-thumb {
+      width: 48px;
+      height: 30px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .detail-body { flex: 1; min-width: 0; }
+
+    .detail-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .detail-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-subtext {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    .detail-count {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .modal-history-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .history-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+    }
+
+    .history-tag.tag-blue {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+    }
+
+    .history-tag.tag-red {
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+    }
+
+    .empty-mini {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 10px 0;
+    }
+
     @keyframes slideIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
   </style>
 </head>
@@ -439,7 +739,7 @@
           Senseihood Draft Statistics
           <span class="title-badge">Live Sheet Sync</span>
         </h1>
-        <p>Match history, raid scores, boss/terrain distribution, and student ban rates synced with <strong>Draft Results</strong> (<span style="color:var(--accent-blue);font-weight:700;">Blue = Host</span> · <span style="color:var(--accent-red);font-weight:700;">Red = Guest</span>).</p>
+        <p>Click any <strong>Student</strong> or <strong>Boss</strong> for detailed ban &amp; pick stats (<span style="color:var(--accent-blue);font-weight:700;">Blue = Host</span> · <span style="color:var(--accent-red);font-weight:700;">Red = Guest</span>).</p>
       </div>
       <div class="header-actions">
         <button class="btn" id="refreshBtn">↻ Refresh Data</button>
@@ -455,7 +755,7 @@
           <div class="kpi-sub" id="kpiMatches">—</div>
         </div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card" id="kpiTopScoreCard">
         <img class="kpi-avatar" id="kpiTopScoreImg" style="display:none" alt="" />
         <div>
           <div class="kpi-label">Highest Game Score</div>
@@ -463,7 +763,7 @@
           <div class="kpi-sub" id="kpiTopScoreSub">No scores logged yet</div>
         </div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card" id="kpiTopBossCard">
         <img class="kpi-avatar" id="kpiTopBossImg" style="display:none" alt="" />
         <div>
           <div class="kpi-label">Most Played Boss</div>
@@ -471,7 +771,7 @@
           <div class="kpi-sub" id="kpiTopBossSub">—</div>
         </div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card" id="kpiTopStudentCard">
         <img class="kpi-avatar" id="kpiTopStudentImg" style="display:none" alt="" />
         <div>
           <div class="kpi-label">Most Banned Student</div>
@@ -486,7 +786,7 @@
       <div class="panel">
         <div class="panel-header">
           <h2 class="panel-title">Top 10 Banned Students</h2>
-          <span class="panel-tag">Played Games</span>
+          <span class="panel-tag">Click for details</span>
         </div>
         <div class="bar-list" id="studentBanChart"></div>
       </div>
@@ -494,7 +794,7 @@
       <div class="panel">
         <div class="panel-header">
           <h2 class="panel-title">Most Banned Bosses</h2>
-          <span class="panel-tag">Series Bans</span>
+          <span class="panel-tag">Click for details</span>
         </div>
         <div class="bar-list" id="bossBanChart"></div>
       </div>
@@ -502,7 +802,7 @@
       <div class="panel">
         <div class="panel-header">
           <h2 class="panel-title">Boss &amp; Terrain Picks</h2>
-          <span class="panel-tag">Played Games</span>
+          <span class="panel-tag">Click for details</span>
         </div>
         <div class="bar-list" id="bossPickChart"></div>
       </div>
@@ -554,6 +854,17 @@
         </table>
       </div>
     </section>
+  </div>
+
+  <!-- Student / Boss Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="modal-identity" id="modalIdentity"></div>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
   </div>
 
   <script>
@@ -626,7 +937,6 @@
       return '';
     }
 
-    // Group games strictly by Room Code
     function enrichSeriesMetadata(rows) {
       const byRoom = {};
       rows.forEach(r => {
@@ -759,6 +1069,14 @@
       return { student: entry.trim(), player: '' };
     }
 
+    function resolvePlayerName(rawPlayer, hostName, guestName) {
+      const p = String(rawPlayer || '').trim();
+      if (!p) return '';
+      if (p.toLowerCase() === 'host') return hostName;
+      if (p.toLowerCase() === 'guest') return guestName;
+      return p;
+    }
+
     function getTeamSide(player, hostName, guestName) {
       const p = String(player || '').toLowerCase().trim();
       if (!p) return '';
@@ -782,7 +1100,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderBarList(containerId, items, getImageFn, fillClass = '') {
+    function renderBarList(containerId, items, getImageFn, detailType, getDetailNameFn, fillClass = '') {
       const container = document.getElementById(containerId);
       if (!items.length) {
         container.innerHTML = '<div class="status-box">No data available</div>';
@@ -792,11 +1110,12 @@
       container.innerHTML = items.map(([label, count]) => {
         const pct = Math.round((count / max) * 100);
         const imgUrl = getImageFn ? getImageFn(label) : '';
+        const targetName = getDetailNameFn ? getDetailNameFn(label) : label;
         const thumbHtml = imgUrl
           ? `<img class="bar-thumb" src="${imgUrl}" alt="${escapeHtml(label)}" onerror="this.style.display='none'">`
           : '';
         return `
-          <div class="bar-row">
+          <div class="bar-row" data-detail-type="${detailType}" data-detail-name="${escapeHtml(targetName)}" title="Click for ${escapeHtml(targetName)} details">
             ${thumbHtml}
             <div class="bar-body">
               <div class="bar-meta">
@@ -816,6 +1135,20 @@
       const el = document.getElementById(imgId);
       if (url) { el.src = url; el.style.display = 'block'; }
       else { el.style.display = 'none'; }
+    }
+
+    function setKpiDetail(cardId, type, name) {
+      const el = document.getElementById(cardId);
+      if (!el) return;
+      if (type && name) {
+        el.dataset.detailType = type;
+        el.dataset.detailName = name;
+        el.title = `Click for ${name} details`;
+      } else {
+        delete el.dataset.detailType;
+        delete el.dataset.detailName;
+        el.removeAttribute('title');
+      }
     }
 
     function computeStats(rows) {
@@ -871,23 +1204,26 @@
         document.getElementById('kpiTopScore').textContent = formatScore(bestRecord.score);
         document.getElementById('kpiTopScoreSub').textContent = `${bestRecord.player} (${bestRecord.boss})`;
         setKpiImage('kpiTopScoreImg', getBossImage(bestRecord.boss));
+        setKpiDetail('kpiTopScoreCard', 'boss', bestRecord.boss);
       }
 
       if (topOverallBoss) {
         document.getElementById('kpiTopBoss').textContent = topOverallBoss[0];
         document.getElementById('kpiTopBossSub').textContent = `${topOverallBoss[1]} games played`;
         setKpiImage('kpiTopBossImg', getBossImage(topOverallBoss[0]));
+        setKpiDetail('kpiTopBossCard', 'boss', topOverallBoss[0]);
       }
 
       if (topStudents[0]) {
         document.getElementById('kpiTopStudent').textContent = topStudents[0][0];
         document.getElementById('kpiTopStudentSub').textContent = `Banned ${topStudents[0][1]} times`;
         setKpiImage('kpiTopStudentImg', getStudentImage(topStudents[0][0]));
+        setKpiDetail('kpiTopStudentCard', 'student', topStudents[0][0]);
       }
 
-      renderBarList('studentBanChart', topStudents, getStudentImage, 'ban-student');
-      renderBarList('bossBanChart', topBossBans, getBossImage, 'ban-boss');
-      renderBarList('bossPickChart', topBossPicks, label => getBossImage(label.split(' — ')[0]));
+      renderBarList('studentBanChart', topStudents, getStudentImage, 'student', label => label, 'ban-student');
+      renderBarList('bossBanChart', topBossBans, getBossImage, 'boss', label => label, 'ban-boss');
+      renderBarList('bossPickChart', topBossPicks, label => getBossImage(label.split(' — ')[0]), 'boss', label => label.split(' — ')[0]);
     }
 
     function populateFilters(rows) {
@@ -901,15 +1237,20 @@
         terrains.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
     }
 
-    function renderPortraitCard(name, imgUrl, owner = '', side = '', extraClass = '') {
-      const titleText = owner ? `${name} (Banned by ${owner})` : name;
+    function renderPortraitCard(name, imgUrl, owner = '', side = '', detailType = 'student', extraClass = '') {
+      const titleText = owner ? `${name} (Banned by ${owner}) — Click for details` : `${name} — Click for details`;
       const teamClass = side === 'blue' ? 'team-blue' : (side === 'red' ? 'team-red' : '');
       const innerImg = imgUrl
         ? `<img src="${imgUrl}" alt="${escapeHtml(name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'portrait-fallback\\'>${escapeHtml(name)}</div>'">`
         : `<div class="portrait-fallback">${escapeHtml(name)}</div>`;
 
       return `
-        <div class="portrait-card ${teamClass} ${extraClass}" title="${escapeHtml(titleText)}">
+        <div
+          class="portrait-card ${teamClass} ${extraClass}"
+          data-detail-type="${detailType}"
+          data-detail-name="${escapeHtml(name)}"
+          title="${escapeHtml(titleText)}"
+        >
           ${innerImg}
         </div>
       `;
@@ -983,14 +1324,12 @@
         const hostWon = !r.notPlayed && r.gameWinner === 'host';
         const guestWon = !r.notPlayed && r.gameWinner === 'guest';
 
-        // Parse student bans with Host (blue) / Guest (red) attribution
         const attributedList = splitList(r.studentBansAttribution);
         const rawStudentItems = attributedList.length
           ? attributedList.map(item => parseAttributedBan(item, r.hostName, r.guestName))
           : splitList(r.studentBans).map(s => ({ student: s.trim(), player: '' }));
 
         const is2x2 = rawStudentItems.length === 4;
-        // For Game 3 (2x2), place Host's 2 bans on top row and Guest's 2 bans on bottom row
         const orderedStudents = is2x2
           ? [
               ...rawStudentItems.filter(x => getTeamSide(x.player, r.hostName, r.guestName) === 'blue'),
@@ -1001,17 +1340,16 @@
 
         const studentPortraits = orderedStudents.map(({ student, player }) => {
           const side = getTeamSide(player, r.hostName, r.guestName);
-          return renderPortraitCard(student, getStudentImage(student), player, side);
+          return renderPortraitCard(student, getStudentImage(student), player, side, 'student');
         }).join('');
 
-        // Series Boss Bans: 4x2 stacked (Host top row in blue, Guest bottom row in red)
         const hostBossList = splitList(r.hostBossBans);
         const guestBossList = splitList(r.guestBossBans);
         const hostBossCards = hostBossList
-          .map(b => renderPortraitCard(b, getBossImage(b), r.hostName, 'blue', 'boss-ban'))
+          .map(b => renderPortraitCard(b, getBossImage(b), r.hostName, 'blue', 'boss', 'boss-ban'))
           .join('');
         const guestBossCards = guestBossList
-          .map(b => renderPortraitCard(b, getBossImage(b), r.guestName, 'red', 'boss-ban'))
+          .map(b => renderPortraitCard(b, getBossImage(b), r.guestName, 'red', 'boss', 'boss-ban'))
           .join('');
 
         const bossBansHtml = (hostBossList.length || guestBossList.length)
@@ -1035,7 +1373,12 @@
             </td>
             <td><span class="game-pill">${escapeHtml(r.game)}</span></td>
             <td>
-              <div class="boss-cell">
+              <div
+                class="boss-cell"
+                data-detail-type="boss"
+                data-detail-name="${escapeHtml(r.boss)}"
+                title="Click for ${escapeHtml(r.boss)} details"
+              >
                 ${bossImgHtml}
                 <div>
                   <div class="boss-name">${escapeHtml(r.boss)}</div>
@@ -1058,6 +1401,324 @@
       }).join('');
     }
 
+    /* ===========================
+       Student & Boss Detail Modal
+       =========================== */
+    function renderModalBreakdownList(items, options = {}) {
+      const { showThumb = false, fillClass = '', emptyText = 'No records yet.' } = options;
+      if (!items.length) {
+        return `<div class="empty-mini">${escapeHtml(emptyText)}</div>`;
+      }
+      const max = items[0].count || 1;
+      return `
+        <div class="detail-list">
+          ${items.map(item => {
+            const pct = Math.round((item.count / max) * 100);
+            const thumb = showThumb && item.img
+              ? `<img class="detail-thumb" src="${item.img}" alt="${escapeHtml(item.label)}" onerror="this.style.display='none'">`
+              : '';
+            const sub = item.sub ? `<span class="detail-subtext">(${escapeHtml(item.sub)})</span>` : '';
+            return `
+              <div class="detail-row">
+                ${thumb}
+                <div class="detail-body">
+                  <div class="detail-meta">
+                    <span class="detail-label">${escapeHtml(item.label)}${sub}</span>
+                    <span class="detail-count">${item.count}×</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill ${fillClass}" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openStudentModal(studentName) {
+      const targetKey = normalizeKey(studentName);
+      const playerMap = {};
+      const bossMap = {};
+      const history = [];
+      let totalBans = 0;
+
+      allRows.forEach(r => {
+        if (r.notPlayed) return;
+
+        const attributedList = splitList(r.studentBansAttribution);
+        const items = attributedList.length
+          ? attributedList.map(entry => parseAttributedBan(entry, r.hostName, r.guestName))
+          : splitList(r.studentBans).map(s => ({ student: s.trim(), player: '' }));
+
+        items.forEach(({ student, player }) => {
+          if (normalizeKey(student) !== targetKey) return;
+          totalBans++;
+
+          const resolvedPlayer = resolvePlayerName(player, r.hostName, r.guestName) || 'Unattributed';
+          const pKey = resolvedPlayer.toLowerCase();
+          if (!playerMap[pKey]) playerMap[pKey] = { label: resolvedPlayer, count: 0 };
+          playerMap[pKey].count++;
+
+          const bName = r.boss || 'Unknown Boss';
+          const bKey = normalizeKey(bName);
+          if (!bossMap[bKey]) {
+            bossMap[bKey] = {
+              label: bName,
+              img: getBossImage(bName),
+              count: 0,
+              terrains: {}
+            };
+          }
+          bossMap[bKey].count++;
+          if (r.terrain) {
+            bossMap[bKey].terrains[r.terrain] = (bossMap[bKey].terrains[r.terrain] || 0) + 1;
+          }
+
+          const side = getTeamSide(resolvedPlayer, r.hostName, r.guestName);
+          history.push({
+            hostName: r.hostName,
+            guestName: r.guestName,
+            roomCode: r.roomCode,
+            game: r.game,
+            boss: bName,
+            terrain: r.terrain,
+            banner: resolvedPlayer,
+            side
+          });
+        });
+      });
+
+      const playerItems = Object.values(playerMap).sort((a, b) => b.count - a.count);
+      const bossItems = Object.values(bossMap)
+        .map(b => ({
+          ...b,
+          sub: Object.entries(b.terrains).map(([t, c]) => `${t}: ${c}`).join(', ')
+        }))
+        .sort((a, b) => b.count - a.count);
+
+      const imgUrl = getStudentImage(studentName);
+      document.getElementById('modalIdentity').innerHTML = `
+        ${imgUrl ? `<img class="modal-portrait-student" src="${imgUrl}" alt="${escapeHtml(studentName)}" onerror="this.style.display='none'">` : ''}
+        <div>
+          <span class="modal-type-tag">Student Ban Profile</span>
+          <div class="modal-title">${escapeHtml(studentName)}</div>
+          <div class="modal-sub-pills">
+            <span class="stat-chip">Total Banned: <strong>${totalBans}</strong></span>
+            <span class="stat-chip">Banned By: <strong>${playerItems.length}</strong> ${playerItems.length === 1 ? 'player' : 'players'}</span>
+            <span class="stat-chip">Across: <strong>${bossItems.length}</strong> ${bossItems.length === 1 ? 'boss' : 'bosses'}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="modal-sections">
+          <div class="modal-box">
+            <div class="modal-box-header">
+              <span class="modal-box-title">Banned By (Player)</span>
+              <span class="modal-box-note">Count</span>
+            </div>
+            ${renderModalBreakdownList(playerItems, { fillClass: 'ban-student', emptyText: 'No player ban records.' })}
+          </div>
+          <div class="modal-box">
+            <div class="modal-box-header">
+              <span class="modal-box-title">Banned On (Boss)</span>
+              <span class="modal-box-note">Count</span>
+            </div>
+            ${renderModalBreakdownList(bossItems, { showThumb: true, emptyText: 'No boss records.' })}
+          </div>
+        </div>
+        <div class="modal-history-title">Ban Log (${history.length})</div>
+        <div class="history-list">
+          ${history.length ? history.map(h => `
+            <div class="history-item">
+              <span>
+                <strong>${escapeHtml(h.hostName)}</strong> vs <strong>${escapeHtml(h.guestName)}</strong>
+                · ${escapeHtml(h.game)} · ${escapeHtml(h.boss)} (${escapeHtml(h.terrain)})
+              </span>
+              <span class="history-tag ${h.side === 'blue' ? 'tag-blue' : (h.side === 'red' ? 'tag-red' : '')}">
+                Banned by ${escapeHtml(h.banner)}
+              </span>
+            </div>
+          `).join('') : '<div class="empty-mini">No ban logs found.</div>'}
+        </div>
+      `;
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function inferBossPicker(r) {
+      if (r.bossPicker) {
+        const resolved = resolvePlayerName(r.bossPicker, r.hostName, r.guestName);
+        return { label: resolved, side: getTeamSide(resolved, r.hostName, r.guestName) };
+      }
+      const gNum = parseInt(String(r.game).replace(/\D/g, ''), 10);
+      if (r.seriesFormat === 'BO5') {
+        if (gNum === 1 || gNum === 3) return { label: r.hostName, side: 'blue' };
+        if (gNum === 2 || gNum === 4) return { label: r.guestName, side: 'red' };
+        return { label: `Decider (${r.game})`, side: '' };
+      }
+      if (gNum === 1) return { label: r.hostName, side: 'blue' };
+      if (gNum === 2) return { label: r.guestName, side: 'red' };
+      return { label: `Decider (${r.game || 'Game 3'})`, side: '' };
+    }
+
+    function openBossModal(bossName) {
+      const targetKey = normalizeKey(bossName);
+      const pickerMap = {};
+      const bannerMap = {};
+      const terrainMap = {};
+      const history = [];
+      const seenRooms = new Set();
+
+      let totalPicks = 0;
+      let totalBans = 0;
+
+      allRows.forEach(r => {
+        // 1. Series Boss Bans (counted once per unique room code)
+        if (r.roomCode && !seenRooms.has(r.roomCode)) {
+          seenRooms.add(r.roomCode);
+
+          splitList(r.hostBossBans).forEach(b => {
+            if (normalizeKey(b) !== targetKey) return;
+            totalBans++;
+            const pKey = r.hostName.toLowerCase().trim();
+            if (!bannerMap[pKey]) bannerMap[pKey] = { label: r.hostName, count: 0 };
+            bannerMap[pKey].count++;
+            history.push({
+              kind: 'BAN',
+              hostName: r.hostName,
+              guestName: r.guestName,
+              roomCode: r.roomCode,
+              actor: r.hostName,
+              side: 'blue',
+              detail: 'Series Boss Ban'
+            });
+          });
+
+          splitList(r.guestBossBans).forEach(b => {
+            if (normalizeKey(b) !== targetKey) return;
+            totalBans++;
+            const pKey = r.guestName.toLowerCase().trim();
+            if (!bannerMap[pKey]) bannerMap[pKey] = { label: r.guestName, count: 0 };
+            bannerMap[pKey].count++;
+            history.push({
+              kind: 'BAN',
+              hostName: r.hostName,
+              guestName: r.guestName,
+              roomCode: r.roomCode,
+              actor: r.guestName,
+              side: 'red',
+              detail: 'Series Boss Ban'
+            });
+          });
+        }
+
+        // 2. Played Boss Picks
+        if (!r.notPlayed && normalizeKey(r.boss) === targetKey) {
+          totalPicks++;
+          if (r.terrain) {
+            terrainMap[r.terrain] = (terrainMap[r.terrain] || 0) + 1;
+          }
+          const picker = inferBossPicker(r);
+          const pkKey = picker.label.toLowerCase().trim();
+          if (!pickerMap[pkKey]) pickerMap[pkKey] = { label: picker.label, count: 0 };
+          pickerMap[pkKey].count++;
+
+          history.push({
+            kind: 'PICK',
+            hostName: r.hostName,
+            guestName: r.guestName,
+            roomCode: r.roomCode,
+            actor: picker.label,
+            side: picker.side,
+            detail: `${r.game} · ${r.terrain}`
+          });
+        }
+      });
+
+      const pickerItems = Object.values(pickerMap).sort((a, b) => b.count - a.count);
+      const bannerItems = Object.values(bannerMap).sort((a, b) => b.count - a.count);
+      const terrainSummary = Object.entries(terrainMap)
+        .sort((a, b) => b[1] - a[1])
+        .map(([t, c]) => `${t}: ${c}`)
+        .join(' · ');
+
+      const imgUrl = getBossImage(bossName);
+      document.getElementById('modalIdentity').innerHTML = `
+        ${imgUrl ? `<img class="modal-portrait-boss" src="${imgUrl}" alt="${escapeHtml(bossName)}" onerror="this.style.display='none'">` : ''}
+        <div>
+          <span class="modal-type-tag">Total Assault Boss Profile</span>
+          <div class="modal-title">${escapeHtml(bossName)}</div>
+          <div class="modal-sub-pills">
+            <span class="stat-chip">Picked: <strong>${totalPicks}</strong></span>
+            <span class="stat-chip">Banned: <strong>${totalBans}</strong></span>
+            ${terrainSummary ? `<span class="stat-chip">${escapeHtml(terrainSummary)}</span>` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="modal-sections">
+          <div class="modal-box">
+            <div class="modal-box-header">
+              <span class="modal-box-title">Picked By (Player)</span>
+              <span class="modal-box-note">G1 Host · G2 Guest · G3 Decider</span>
+            </div>
+            ${renderModalBreakdownList(pickerItems, { emptyText: 'Never picked yet.' })}
+          </div>
+          <div class="modal-box">
+            <div class="modal-box-header">
+              <span class="modal-box-title">Banned By (Player)</span>
+              <span class="modal-box-note">Series Bans</span>
+            </div>
+            ${renderModalBreakdownList(bannerItems, { fillClass: 'ban-boss', emptyText: 'Never banned yet.' })}
+          </div>
+        </div>
+        <div class="modal-history-title">Pick &amp; Ban Log (${history.length})</div>
+        <div class="history-list">
+          ${history.length ? history.map(h => `
+            <div class="history-item">
+              <span>
+                <strong>${escapeHtml(h.hostName)}</strong> vs <strong>${escapeHtml(h.guestName)}</strong>
+                · ${escapeHtml(h.detail)} <span style="color:var(--text-muted)">(${escapeHtml(h.roomCode)})</span>
+              </span>
+              <span class="history-tag ${h.side === 'blue' ? 'tag-blue' : (h.side === 'red' ? 'tag-red' : '')}">
+                ${h.kind === 'BAN' ? 'Banned' : 'Picked'} by ${escapeHtml(h.actor)}
+              </span>
+            </div>
+          `).join('') : '<div class="empty-mini">No pick or ban logs found.</div>'}
+        </div>
+      `;
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    // Delegated click handler for all Student & Boss elements
+    document.addEventListener('click', e => {
+      const trigger = e.target.closest('[data-detail-type]');
+      if (!trigger) return;
+      const type = trigger.dataset.detailType;
+      const name = trigger.dataset.detailName;
+      if (!type || !name) return;
+
+      if (type === 'student') openStudentModal(name);
+      else if (type === 'boss') openBossModal(name);
+    });
+
+    document.getElementById('modalCloseBtn').addEventListener('click', closeDetailModal);
+    document.getElementById('detailModal').addEventListener('click', e => {
+      if (e.target.id === 'detailModal') closeDetailModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDetailModal();
+    });
+
     async function loadSheetData() {
       const tbody = document.getElementById('matchTableBody');
       tbody.innerHTML = '<tr><td colspan="6" class="status-box">Syncing portraits and Draft Results...</td></tr>';
@@ -1069,6 +1730,9 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const csvText = await res.text();
         const matrix = parseCSV(csvText);
+
+        const headers = (matrix[0] || []).map(h => h.toLowerCase());
+        const bossPickerCol = headers.findIndex(h => /boss\s*pick|picked\s*by|picker/.test(h));
 
         const parsed = matrix.slice(1)
           .filter(cols => cols[1] && cols[7] && cols[7] !== '[object Object]')
@@ -1094,6 +1758,7 @@
               hostScore,
               guestScore,
               winner: cols[13] || '',
+              bossPicker: bossPickerCol >= 0 ? (cols[bossPickerCol] || '') : '',
               topScore: Math.max(hostScore, guestScore)
             };
           });
