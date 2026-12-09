@@ -19,6 +19,8 @@
       --text-muted: #64748b;
       --accent-blue: #38bdf8;
       --accent-blue-soft: rgba(56, 189, 248, 0.14);
+      --accent-red: #f43f5e;
+      --accent-red-soft: rgba(244, 63, 94, 0.14);
       --accent-green: #34d399;
       --accent-green-soft: rgba(52, 211, 153, 0.14);
       --accent-gold: #fbbf24;
@@ -229,6 +231,17 @@
     .player-win { color: var(--accent-green); }
     .room-code { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
 
+    .team-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .team-dot.blue { background: var(--accent-blue); box-shadow: 0 0 6px var(--accent-blue); }
+    .team-dot.red { background: var(--accent-red); box-shadow: 0 0 6px var(--accent-red); }
+
     .series-badge {
       display: inline-block;
       margin-left: 6px;
@@ -341,40 +354,89 @@
       white-space: nowrap;
     }
 
-    /* Portrait Grids */
-    .portrait-grid { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    /* Portrait Grids (Student Bans & 4x2 Boss Bans) */
+    .portrait-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .portrait-grid.grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 46px);
+      gap: 6px;
+      width: max-content;
+    }
+
+    .boss-ban-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: max-content;
+    }
+
+    .boss-ban-row {
+      display: grid;
+      grid-template-columns: repeat(4, 54px);
+      gap: 6px;
+    }
 
     .portrait-card {
       position: relative;
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 7px;
       background: var(--bg-base);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       overflow: hidden;
       flex-shrink: 0;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .portrait-card:hover { transform: translateY(-2px) scale(1.06); border-color: var(--accent-blue); z-index: 5; }
+    .portrait-card:hover { transform: translateY(-2px) scale(1.06); z-index: 5; }
     .portrait-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .portrait-card.boss-ban { width: 52px; height: 40px; opacity: 0.92; }
+    .portrait-card.boss-ban { width: 54px; height: 42px; }
+
+    /* Host (Blue) & Guest (Red) Highlights */
+    .portrait-card.team-blue {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.32), inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .portrait-card.team-red {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.32), inset 0 0 0 1px rgba(244, 63, 94, 0.25);
+    }
 
     .owner-tag {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(15, 22, 34, 0.86);
+      background: rgba(15, 22, 34, 0.88);
       color: #f8fafc;
-      font-size: 0.6rem;
-      font-weight: 700;
+      font-size: 0.58rem;
+      font-weight: 800;
       text-align: center;
       padding: 1px 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      letter-spacing: 0.02em;
+    }
+
+    .portrait-card.team-blue .owner-tag {
+      background: rgba(2, 132, 199, 0.92);
+      color: #f0f9ff;
+      border-top-color: rgba(125, 211, 252, 0.55);
+    }
+
+    .portrait-card.team-red .owner-tag {
+      background: rgba(225, 29, 72, 0.92);
+      color: #fff1f2;
+      border-top-color: rgba(253, 164, 175, 0.55);
     }
 
     .portrait-fallback {
@@ -407,7 +469,7 @@
           Senseihood Draft Statistics
           <span class="title-badge">Live Sheet Sync</span>
         </h1>
-        <p>Match history, raid scores, boss/terrain distribution, and student ban rates synced with <strong>Draft Results</strong>.</p>
+        <p>Match history, raid scores, boss/terrain distribution, and student ban rates synced with <strong>Draft Results</strong> (<span style="color:var(--accent-blue);font-weight:700;">Blue = Host</span> · <span style="color:var(--accent-red);font-weight:700;">Red = Guest</span>).</p>
       </div>
       <div class="header-actions">
         <button class="btn" id="refreshBtn">↻ Refresh Data</button>
@@ -511,7 +573,7 @@
               <th>Total Assault</th>
               <th>Score</th>
               <th>Student Bans</th>
-              <th>Series Boss Bans</th>
+              <th>Series Boss Bans (Host Top / Guest Bottom)</th>
             </tr>
           </thead>
           <tbody id="matchTableBody">
@@ -531,7 +593,6 @@
     const SCHALEDB_STUDENTS_URL = 'https://schaledb.com/data/en/students.min.json';
     const SCHALEDB_RAIDS_URL = 'https://schaledb.com/data/en/raids.min.json';
 
-    // Fallback DevNames matching index.html: 'https://schaledb.com/images/raid/Boss_Portrait_' + x.DevName + '_Lobby.png'
     const BOSS_DEVNAME_FALLBACK = {
       'kaiten fx mk.0': 'Kaitenger',
       'kaiten': 'Kaitenger',
@@ -556,6 +617,14 @@
       indoor: 'https://schaledb.com/images/ui/Terrain_Indoor.png',
       field: 'https://schaledb.com/images/ui/Terrain_Outdoor.png'
     };
+
+    // Known Blue Archive alt suffixes so they are never mistaken for player attribution tags
+    const KNOWN_ALT_TAGS = new Set([
+      'swimsuit', 'dress', 'new year', 'pop idol', 'school', 'bunny', 'camp',
+      'track', 'hot spring', 'band', 'qipao', 'armed', 'casual', 'cheerleader',
+      'cycling', 'guide', 'maid', 'onsen', 'part-timer', 'riding', 'small',
+      'sportswear', 'young', 'battle', 'terror', 'kid', 'bunny girl'
+    ]);
 
     let allRows = [];
     let studentImageMap = {};
@@ -588,6 +657,7 @@
       return '';
     }
 
+    // Group games strictly by Room Code
     function enrichSeriesMetadata(rows) {
       const byRoom = {};
       rows.forEach(r => {
@@ -624,7 +694,6 @@
     }
 
     async function loadSchaleDictionaries() {
-      // Seed boss portraits using the exact Boss_Portrait_<DevName>_Lobby.png format from index.html
       Object.entries(BOSS_DEVNAME_FALLBACK).forEach(([key, devName]) => {
         bossImageMap[key] = 'https://schaledb.com/images/raid/Boss_Portrait_' + devName + '_Lobby.png';
       });
@@ -703,9 +772,30 @@
       return str.split(',').map(s => s.trim()).filter(Boolean);
     }
 
-    function parseAttributedBan(entry) {
+    function parseAttributedBan(entry, hostName, guestName) {
       const match = entry.match(/^(.*)\s+\(([^()]+)\)$/);
-      return match ? { student: match[1].trim(), player: match[2].trim() } : { student: entry, player: '' };
+      if (match) {
+        const candidateStudent = match[1].trim();
+        const candidateOwner = match[2].trim();
+        const ownerLower = candidateOwner.toLowerCase();
+        const isHostOrGuest = ownerLower === hostName.toLowerCase() ||
+                              ownerLower === guestName.toLowerCase() ||
+                              ownerLower === 'host' ||
+                              ownerLower === 'guest';
+
+        if (isHostOrGuest || !KNOWN_ALT_TAGS.has(ownerLower)) {
+          return { student: candidateStudent, player: candidateOwner };
+        }
+      }
+      return { student: entry.trim(), player: '' };
+    }
+
+    function getTeamSide(player, hostName, guestName) {
+      const p = String(player || '').toLowerCase().trim();
+      if (!p) return '';
+      if (p === hostName.toLowerCase().trim() || p === 'host') return 'blue';
+      if (p === guestName.toLowerCase().trim() || p === 'guest') return 'red';
+      return '';
     }
 
     function getTerrainMeta(terrain) {
@@ -842,15 +932,16 @@
         terrains.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
     }
 
-    function renderPortraitCard(name, imgUrl, owner = '', extraClass = '') {
+    function renderPortraitCard(name, imgUrl, owner = '', side = '', extraClass = '') {
       const titleText = owner ? `${name} (Banned by ${owner})` : name;
+      const teamClass = side === 'blue' ? 'team-blue' : (side === 'red' ? 'team-red' : '');
       const innerImg = imgUrl
         ? `<img src="${imgUrl}" alt="${escapeHtml(name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'portrait-fallback\\'>${escapeHtml(name)}</div>'">`
         : `<div class="portrait-fallback">${escapeHtml(name)}</div>`;
       const ownerBadge = owner ? `<span class="owner-tag">${escapeHtml(owner)}</span>` : '';
 
       return `
-        <div class="portrait-card ${extraClass}" title="${escapeHtml(titleText)}">
+        <div class="portrait-card ${teamClass} ${extraClass}" title="${escapeHtml(titleText)}">
           ${innerImg}
           ${ownerBadge}
         </div>
@@ -925,24 +1016,52 @@
         const hostWon = !r.notPlayed && r.gameWinner === 'host';
         const guestWon = !r.notPlayed && r.gameWinner === 'guest';
 
+        // Parse student bans with Host (blue) / Guest (red) attribution
         const attributedList = splitList(r.studentBansAttribution);
-        const studentPortraits = (attributedList.length ? attributedList : splitList(r.studentBans))
-          .map(item => {
-            const { student, player } = parseAttributedBan(item);
-            return renderPortraitCard(student, getStudentImage(student), player);
-          }).join('');
+        const rawStudentItems = attributedList.length
+          ? attributedList.map(item => parseAttributedBan(item, r.hostName, r.guestName))
+          : splitList(r.studentBans).map(s => ({ student: s.trim(), player: '' }));
 
-        const bossPortraits = [
-          ...splitList(r.hostBossBans).map(b => ({ boss: b, owner: r.hostName })),
-          ...splitList(r.guestBossBans).map(b => ({ boss: b, owner: r.guestName }))
-        ].map(({ boss, owner }) => renderPortraitCard(boss, getBossImage(boss), owner, 'boss-ban')).join('');
+        const is2x2 = rawStudentItems.length === 4;
+        // For Game 3 (2x2), place Host's 2 bans on top row and Guest's 2 bans on bottom row
+        const orderedStudents = is2x2
+          ? [
+              ...rawStudentItems.filter(x => getTeamSide(x.player, r.hostName, r.guestName) === 'blue'),
+              ...rawStudentItems.filter(x => getTeamSide(x.player, r.hostName, r.guestName) === 'red'),
+              ...rawStudentItems.filter(x => !getTeamSide(x.player, r.hostName, r.guestName))
+            ]
+          : rawStudentItems;
+
+        const studentPortraits = orderedStudents.map(({ student, player }) => {
+          const side = getTeamSide(player, r.hostName, r.guestName);
+          return renderPortraitCard(student, getStudentImage(student), player, side);
+        }).join('');
+
+        // Series Boss Bans: 4x2 stacked (Host top row in blue, Guest bottom row in red)
+        const hostBossList = splitList(r.hostBossBans);
+        const guestBossList = splitList(r.guestBossBans);
+        const hostBossCards = hostBossList
+          .map(b => renderPortraitCard(b, getBossImage(b), r.hostName, 'blue', 'boss-ban'))
+          .join('');
+        const guestBossCards = guestBossList
+          .map(b => renderPortraitCard(b, getBossImage(b), r.guestName, 'red', 'boss-ban'))
+          .join('');
+
+        const bossBansHtml = (hostBossList.length || guestBossList.length)
+          ? `
+            <div class="boss-ban-stack">
+              <div class="boss-ban-row">${hostBossCards}</div>
+              <div class="boss-ban-row">${guestBossCards}</div>
+            </div>
+          `
+          : '<span style="color:var(--text-muted)">None</span>';
 
         return `
           <tr class="${r.notPlayed ? 'row-not-played' : ''}">
             <td class="match-cell">
-              <span class="${hostWon ? 'player-win' : ''}">${escapeHtml(r.hostName)}</span>
+              <span class="team-dot blue"></span><span class="${hostWon ? 'player-win' : ''}">${escapeHtml(r.hostName)}</span>
               <span class="match-vs">vs</span>
-              <span class="${guestWon ? 'player-win' : ''}">${escapeHtml(r.guestName)}</span>
+              <span class="team-dot red"></span><span class="${guestWon ? 'player-win' : ''}">${escapeHtml(r.guestName)}</span>
               <span class="series-badge">${escapeHtml(r.seriesScore)}</span>
               <span class="format-badge">${escapeHtml(r.seriesFormat)}</span>
               <span class="room-code">Room: ${escapeHtml(r.roomCode)} · ${escapeHtml(r.timestamp)}</span>
@@ -961,8 +1080,12 @@
               </div>
             </td>
             <td>${renderScoreCell(r)}</td>
-            <td><div class="portrait-grid">${studentPortraits || '<span style="color:var(--text-muted)">None</span>'}</div></td>
-            <td><div class="portrait-grid">${bossPortraits || '<span style="color:var(--text-muted)">None</span>'}</div></td>
+            <td>
+              <div class="portrait-grid ${is2x2 ? 'grid-2x2' : ''}">
+                ${studentPortraits || '<span style="color:var(--text-muted)">None</span>'}
+              </div>
+            </td>
+            <td>${bossBansHtml}</td>
           </tr>
         `;
       }).join('');
